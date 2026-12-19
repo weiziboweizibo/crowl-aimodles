@@ -1,0 +1,264 @@
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 208/208 [00:00<00:00, 6146.89it/s]
+Model Params: 113.13M
+Trainable: 113.13M | Mode: all | Freeze: none | Compile: off
+Epoch:[1/1](100/32214), loss: 12.6315, text: 5.8176, audio: 6.8138, lr: 0.00049999, epoch_time: 134.0min
+Epoch:[1/1](200/32214), loss: 12.0745, text: 5.3417, audio: 6.7328, lr: 0.00049996, epoch_time: 128.0min
+Epoch:[1/1](300/32214), loss: 10.9484, text: 4.4397, audio: 6.5087, lr: 0.00049990, epoch_time: 126.0min
+Epoch:[1/1](400/32214), loss: 10.7185, text: 4.2586, audio: 6.4599, lr: 0.00049983, epoch_time: 126.0min
+Epoch:[1/1](500/32214), loss: 10.3844, text: 4.2773, audio: 6.1071, lr: 0.00049973, epoch_time: 125.0min
+Epoch:[1/1](600/32214), loss: 10.1137, text: 3.9603, audio: 6.1534, lr: 0.00049961, epoch_time: 124.0min
+Epoch:[1/1](700/32214), loss: 9.9611, text: 3.9550, audio: 6.0061, lr: 0.00049948, epoch_time: 123.0min
+
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 208/208 [00:00<00:00, 6520.34it/s]
+Model Params: 113.13M
+Trainable: 113.13M | Mode: all | Freeze: none | Compile: off
+Epoch:[1/1](100/32214), loss: 12.6310, text: 5.8183, audio: 6.8127, lr: 0.00049999, epoch_time: 137.0min
+Epoch:[1/1](200/32214), loss: 12.1321, text: 5.3411, audio: 6.7909, lr: 0.00049996, epoch_time: 129.0min
+Epoch:[1/1](300/32214), loss: 10.9498, text: 4.4341, audio: 6.5157, lr: 0.00049990, epoch_time: 126.0min
+Epoch:[1/1](400/32214), loss: 10.7267, text: 4.2556, audio: 6.4711, lr: 0.00049983, epoch_time: 125.0min
+Epoch:[1/1](500/32214), loss: 10.3727, text: 4.2577, audio: 6.1150, lr: 0.00049973, epoch_time: 124.0min
+Epoch:[1/1](600/32214), loss: 10.1030, text: 3.9497, audio: 6.1533, lr: 0.00049961, epoch_time: 123.0min
+Epoch:[1/1](700/32214), loss: 9.9476, text: 3.9443, audio: 6.0033, lr: 0.00049948, epoch_time: 123.0min
+Epoch:[1/1](800/32214), loss: 9.8863, text: 3.8542, audio: 6.0321, lr: 0.00049932, epoch_time: 122.0min
+Epoch:[1/1](900/32214), loss: 9.3998, text: 3.6582, audio: 5.7416, lr: 0.00049913, epoch_time: 122.0min
+Epoch:[1/1](1000/32214), loss: 9.2712, text: 3.6026, audio: 5.6686, lr: 0.00049893, epoch_time: 122.0min
+Epoch:[1/1](1100/32214), loss: 9.3614, text: 3.5688, audio: 5.7926, lr: 0.00049871, epoch_time: 124.0min
+Epoch:[1/1](1200/32214), loss: 9.4066, text: 3.5838, audio: 5.8228, lr: 0.00049846, epoch_time: 123.0min
+Epoch:[1/1](1300/32214), loss: 9.4336, text: 3.6060, audio: 5.8277, lr: 0.00049819, epoch_time: 123.0min
+Epoch:[1/1](1400/32214), loss: 8.9040, text: 3.3320, audio: 5.5720, lr: 0.00049791, epoch_time: 123.0min
+Epoch:[1/1](1500/32214), loss: 8.5841, text: 3.2143, audio: 5.3698, lr: 0.00049760, epoch_time: 122.0min
+Epoch:[1/1](1600/32214), loss: 8.6037, text: 3.1129, audio: 5.4907, lr: 0.00049727, epoch_time: 122.0min
+Epoch:[1/1](1700/32214), loss: 8.2328, text: 3.0248, audio: 5.2080, lr: 0.00049691, epoch_time: 121.0min
+Epoch:[1/1](1800/32214), loss: 8.6000, text: 3.0494, audio: 5.5505, lr: 0.00049654, epoch_time: 121.0min
+Epoch:[1/1](1900/32214), loss: 7.9902, text: 2.8785, audio: 5.1117, lr: 0.00049615, epoch_time: 120.0min
+Epoch:[1/1](2000/32214), loss: 8.4819, text: 3.0868, audio: 5.3952, lr: 0.00049573, epoch_time: 120.0min
+Epoch:[1/1](2100/32214), loss: 8.0003, text: 2.9472, audio: 5.0532, lr: 0.00049530, epoch_time: 121.0min
+Epoch:[1/1](2200/32214), loss: 8.0832, text: 2.9951, audio: 5.0880, lr: 0.00049484, epoch_time: 120.0min
+Epoch:[1/1](2300/32214), loss: 8.3203, text: 2.8435, audio: 5.4768, lr: 0.00049436, epoch_time: 120.0min
+Epoch:[1/1](2400/32214), loss: 7.9852, text: 2.7688, audio: 5.2163, lr: 0.00049387, epoch_time: 119.0min
+Epoch:[1/1](2500/32214), loss: 8.0301, text: 3.0235, audio: 5.0066, lr: 0.00049335, epoch_time: 119.0min
+Epoch:[1/1](2600/32214), loss: 7.6029, text: 2.5897, audio: 5.0132, lr: 0.00049281, epoch_time: 118.0min
+Epoch:[1/1](2700/32214), loss: 7.5662, text: 2.5674, audio: 4.9988, lr: 0.00049225, epoch_time: 118.0min
+Epoch:[1/1](2800/32214), loss: 8.2013, text: 2.8508, audio: 5.3505, lr: 0.00049166, epoch_time: 118.0min
+Epoch:[1/1](2900/32214), loss: 7.8260, text: 2.6455, audio: 5.1804, lr: 0.00049106, epoch_time: 117.0min
+Epoch:[1/1](3000/32214), loss: 7.5572, text: 2.4435, audio: 5.1137, lr: 0.00049044, epoch_time: 117.0min
+Epoch:[1/1](3100/32214), loss: 7.5401, text: 2.3655, audio: 5.1746, lr: 0.00048980, epoch_time: 117.0min
+Epoch:[1/1](3200/32214), loss: 7.5083, text: 2.4219, audio: 5.0864, lr: 0.00048913, epoch_time: 117.0min
+Epoch:[1/1](3300/32214), loss: 7.3723, text: 2.4063, audio: 4.9660, lr: 0.00048845, epoch_time: 116.0min
+Epoch:[1/1](3400/32214), loss: 7.6631, text: 2.8090, audio: 4.8541, lr: 0.00048774, epoch_time: 116.0min
+Epoch:[1/1](3500/32214), loss: 7.4141, text: 2.4852, audio: 4.9289, lr: 0.00048702, epoch_time: 115.0min
+Epoch:[1/1](3600/32214), loss: 7.4452, text: 2.5839, audio: 4.8613, lr: 0.00048628, epoch_time: 115.0min
+Epoch:[1/1](3700/32214), loss: 7.4297, text: 2.4792, audio: 4.9505, lr: 0.00048551, epoch_time: 114.0min
+Epoch:[1/1](3800/32214), loss: 7.5722, text: 2.4973, audio: 5.0749, lr: 0.00048473, epoch_time: 114.0min
+Epoch:[1/1](3900/32214), loss: 7.5442, text: 2.6776, audio: 4.8667, lr: 0.00048392, epoch_time: 114.0min
+Epoch:[1/1](4000/32214), loss: 7.4460, text: 2.5172, audio: 4.9288, lr: 0.00048310, epoch_time: 113.0min
+Epoch:[1/1](4100/32214), loss: 7.6380, text: 2.7772, audio: 4.8608, lr: 0.00048225, epoch_time: 113.0min
+Epoch:[1/1](4200/32214), loss: 7.2829, text: 2.3709, audio: 4.9121, lr: 0.00048139, epoch_time: 113.0min
+Epoch:[1/1](4300/32214), loss: 7.3739, text: 2.5473, audio: 4.8266, lr: 0.00048050, epoch_time: 113.0min
+Epoch:[1/1](4400/32214), loss: 7.3133, text: 2.6075, audio: 4.7058, lr: 0.00047960, epoch_time: 112.0min
+Epoch:[1/1](4500/32214), loss: 7.3646, text: 2.5102, audio: 4.8544, lr: 0.00047868, epoch_time: 112.0min
+Epoch:[1/1](4600/32214), loss: 7.4492, text: 2.5355, audio: 4.9136, lr: 0.00047774, epoch_time: 111.0min
+Epoch:[1/1](4700/32214), loss: 7.3740, text: 2.5540, audio: 4.8200, lr: 0.00047678, epoch_time: 111.0min
+Epoch:[1/1](4800/32214), loss: 7.3156, text: 2.3108, audio: 5.0048, lr: 0.00047580, epoch_time: 111.0min
+Epoch:[1/1](4900/32214), loss: 7.8496, text: 2.5325, audio: 5.3172, lr: 0.00047480, epoch_time: 110.0min
+Epoch:[1/1](5000/32214), loss: 7.5399, text: 2.4900, audio: 5.0499, lr: 0.00047378, epoch_time: 110.0min
+Epoch:[1/1](5100/32214), loss: 6.9683, text: 2.1924, audio: 4.7759, lr: 0.00047274, epoch_time: 110.0min
+Epoch:[1/1](5200/32214), loss: 7.3692, text: 2.4191, audio: 4.9501, lr: 0.00047168, epoch_time: 109.0min
+Epoch:[1/1](5300/32214), loss: 7.6969, text: 2.6070, audio: 5.0898, lr: 0.00047061, epoch_time: 109.0min
+Epoch:[1/1](5400/32214), loss: 7.0657, text: 2.2388, audio: 4.8269, lr: 0.00046951, epoch_time: 108.0min
+Epoch:[1/1](5500/32214), loss: 7.3100, text: 2.5164, audio: 4.7936, lr: 0.00046840, epoch_time: 108.0min
+Epoch:[1/1](5600/32214), loss: 7.2646, text: 2.3269, audio: 4.9377, lr: 0.00046727, epoch_time: 107.0min
+Epoch:[1/1](5700/32214), loss: 7.1964, text: 2.3773, audio: 4.8191, lr: 0.00046612, epoch_time: 107.0min
+Epoch:[1/1](5800/32214), loss: 7.4567, text: 2.4595, audio: 4.9972, lr: 0.00046496, epoch_time: 107.0min
+Epoch:[1/1](5900/32214), loss: 7.5368, text: 2.5071, audio: 5.0297, lr: 0.00046377, epoch_time: 106.0min
+Epoch:[1/1](6000/32214), loss: 6.9552, text: 2.1177, audio: 4.8376, lr: 0.00046257, epoch_time: 106.0min
+Epoch:[1/1](6100/32214), loss: 7.2452, text: 2.2491, audio: 4.9961, lr: 0.00046135, epoch_time: 106.0min
+Epoch:[1/1](6200/32214), loss: 7.0775, text: 2.4279, audio: 4.6496, lr: 0.00046011, epoch_time: 105.0min
+Epoch:[1/1](6300/32214), loss: 7.2528, text: 2.4077, audio: 4.8451, lr: 0.00045885, epoch_time: 105.0min
+Epoch:[1/1](6400/32214), loss: 7.6339, text: 2.4864, audio: 5.1475, lr: 0.00045758, epoch_time: 104.0min
+Epoch:[1/1](6500/32214), loss: 7.1736, text: 2.3559, audio: 4.8177, lr: 0.00045629, epoch_time: 104.0min
+Epoch:[1/1](6600/32214), loss: 7.2500, text: 2.3989, audio: 4.8511, lr: 0.00045498, epoch_time: 103.0min
+Epoch:[1/1](6700/32214), loss: 6.8064, text: 2.0556, audio: 4.7508, lr: 0.00045365, epoch_time: 103.0min
+Epoch:[1/1](6800/32214), loss: 6.7584, text: 2.0585, audio: 4.7000, lr: 0.00045231, epoch_time: 102.0min
+Epoch:[1/1](6900/32214), loss: 7.1726, text: 2.4185, audio: 4.7542, lr: 0.00045095, epoch_time: 102.0min
+Epoch:[1/1](7000/32214), loss: 7.2424, text: 2.4114, audio: 4.8310, lr: 0.00044958, epoch_time: 101.0min
+Epoch:[1/1](7100/32214), loss: 7.0520, text: 2.3808, audio: 4.6712, lr: 0.00044818, epoch_time: 101.0min
+Epoch:[1/1](7200/32214), loss: 7.0078, text: 2.2641, audio: 4.7437, lr: 0.00044678, epoch_time: 101.0min
+Epoch:[1/1](7300/32214), loss: 7.0588, text: 2.3073, audio: 4.7515, lr: 0.00044535, epoch_time: 100.0min
+Epoch:[1/1](7400/32214), loss: 7.0552, text: 2.3716, audio: 4.6836, lr: 0.00044391, epoch_time: 100.0min
+Epoch:[1/1](7500/32214), loss: 7.2470, text: 2.3110, audio: 4.9360, lr: 0.00044245, epoch_time: 99.0min
+Epoch:[1/1](7600/32214), loss: 6.7605, text: 2.0785, audio: 4.6820, lr: 0.00044098, epoch_time: 99.0min
+Epoch:[1/1](7700/32214), loss: 6.9866, text: 2.1516, audio: 4.8350, lr: 0.00043949, epoch_time: 98.0min
+Epoch:[1/1](7800/32214), loss: 6.9723, text: 2.0877, audio: 4.8846, lr: 0.00043798, epoch_time: 98.0min
+Epoch:[1/1](7900/32214), loss: 7.1925, text: 2.4457, audio: 4.7468, lr: 0.00043646, epoch_time: 98.0min
+Epoch:[1/1](8000/32214), loss: 7.1163, text: 2.4360, audio: 4.6803, lr: 0.00043493, epoch_time: 97.0min
+Epoch:[1/1](8100/32214), loss: 6.5446, text: 2.0431, audio: 4.5015, lr: 0.00043338, epoch_time: 97.0min
+Epoch:[1/1](8200/32214), loss: 6.8788, text: 2.3200, audio: 4.5588, lr: 0.00043181, epoch_time: 96.0min
+Epoch:[1/1](8300/32214), loss: 6.7372, text: 2.1880, audio: 4.5491, lr: 0.00043023, epoch_time: 96.0min
+Epoch:[1/1](8400/32214), loss: 6.7635, text: 2.0799, audio: 4.6837, lr: 0.00042863, epoch_time: 96.0min
+Epoch:[1/1](8500/32214), loss: 7.0484, text: 2.1405, audio: 4.9079, lr: 0.00042702, epoch_time: 95.0min
+Epoch:[1/1](8600/32214), loss: 6.5825, text: 2.0936, audio: 4.4889, lr: 0.00042540, epoch_time: 95.0min
+Epoch:[1/1](8700/32214), loss: 6.5436, text: 1.9988, audio: 4.5448, lr: 0.00042376, epoch_time: 94.0min
+Epoch:[1/1](8800/32214), loss: 6.8608, text: 2.3110, audio: 4.5498, lr: 0.00042211, epoch_time: 94.0min
+Epoch:[1/1](8900/32214), loss: 7.0807, text: 2.3011, audio: 4.7797, lr: 0.00042044, epoch_time: 93.0min
+Epoch:[1/1](9000/32214), loss: 6.7281, text: 2.0946, audio: 4.6335, lr: 0.00041876, epoch_time: 93.0min
+Epoch:[1/1](9100/32214), loss: 6.9491, text: 2.0730, audio: 4.8760, lr: 0.00041706, epoch_time: 93.0min
+Epoch:[1/1](9200/32214), loss: 7.1132, text: 2.2972, audio: 4.8160, lr: 0.00041535, epoch_time: 92.0min
+Epoch:[1/1](9300/32214), loss: 6.6321, text: 2.1386, audio: 4.4935, lr: 0.00041363, epoch_time: 92.0min
+Epoch:[1/1](9400/32214), loss: 6.9331, text: 2.2632, audio: 4.6699, lr: 0.00041190, epoch_time: 91.0min
+Epoch:[1/1](9500/32214), loss: 7.4790, text: 2.2798, audio: 5.1992, lr: 0.00041015, epoch_time: 91.0min
+Epoch:[1/1](9600/32214), loss: 7.1171, text: 2.2757, audio: 4.8414, lr: 0.00040839, epoch_time: 90.0min
+Epoch:[1/1](9700/32214), loss: 6.5577, text: 1.8961, audio: 4.6616, lr: 0.00040662, epoch_time: 90.0min
+Epoch:[1/1](9800/32214), loss: 6.7259, text: 2.1257, audio: 4.6003, lr: 0.00040483, epoch_time: 90.0min
+Epoch:[1/1](9900/32214), loss: 6.7875, text: 2.2511, audio: 4.5363, lr: 0.00040303, epoch_time: 89.0min
+Epoch:[1/1](10000/32214), loss: 6.6593, text: 1.8072, audio: 4.8521, lr: 0.00040122, epoch_time: 89.0min
+Epoch:[1/1](10100/32214), loss: 7.2883, text: 2.2821, audio: 5.0062, lr: 0.00039940, epoch_time: 89.0min
+Epoch:[1/1](10200/32214), loss: 6.9654, text: 2.3521, audio: 4.6133, lr: 0.00039756, epoch_time: 88.0min
+Epoch:[1/1](10300/32214), loss: 7.0524, text: 2.2414, audio: 4.8110, lr: 0.00039572, epoch_time: 88.0min
+Epoch:[1/1](10400/32214), loss: 6.7741, text: 2.2911, audio: 4.4830, lr: 0.00039386, epoch_time: 87.0min
+Epoch:[1/1](10500/32214), loss: 7.4607, text: 2.5595, audio: 4.9013, lr: 0.00039199, epoch_time: 87.0min
+Epoch:[1/1](10600/32214), loss: 6.9167, text: 2.2319, audio: 4.6848, lr: 0.00039011, epoch_time: 86.0min
+Epoch:[1/1](10700/32214), loss: 6.5320, text: 2.1107, audio: 4.4213, lr: 0.00038822, epoch_time: 86.0min
+Epoch:[1/1](10800/32214), loss: 6.7972, text: 2.1991, audio: 4.5981, lr: 0.00038632, epoch_time: 86.0min
+Epoch:[1/1](10900/32214), loss: 6.9255, text: 2.1977, audio: 4.7278, lr: 0.00038441, epoch_time: 85.0min
+Epoch:[1/1](11000/32214), loss: 6.4016, text: 1.9651, audio: 4.4366, lr: 0.00038249, epoch_time: 85.0min
+Epoch:[1/1](11100/32214), loss: 6.8520, text: 2.0731, audio: 4.7789, lr: 0.00038055, epoch_time: 84.0min
+Epoch:[1/1](11200/32214), loss: 6.9057, text: 2.1551, audio: 4.7506, lr: 0.00037861, epoch_time: 84.0min
+Epoch:[1/1](11300/32214), loss: 6.5520, text: 2.1064, audio: 4.4455, lr: 0.00037666, epoch_time: 84.0min
+Epoch:[1/1](11400/32214), loss: 6.8835, text: 2.2554, audio: 4.6281, lr: 0.00037469, epoch_time: 83.0min
+Epoch:[1/1](11500/32214), loss: 6.3823, text: 1.9691, audio: 4.4132, lr: 0.00037272, epoch_time: 83.0min
+Epoch:[1/1](11600/32214), loss: 6.5809, text: 1.9576, audio: 4.6233, lr: 0.00037074, epoch_time: 82.0min
+Epoch:[1/1](11700/32214), loss: 7.0394, text: 2.2140, audio: 4.8254, lr: 0.00036875, epoch_time: 82.0min
+Epoch:[1/1](11800/32214), loss: 6.7651, text: 2.3041, audio: 4.4611, lr: 0.00036675, epoch_time: 81.0min
+Epoch:[1/1](11900/32214), loss: 7.1494, text: 2.4192, audio: 4.7303, lr: 0.00036474, epoch_time: 81.0min
+Epoch:[1/1](12000/32214), loss: 6.3864, text: 2.0126, audio: 4.3738, lr: 0.00036273, epoch_time: 81.0min
+Epoch:[1/1](12100/32214), loss: 6.7264, text: 2.0566, audio: 4.6698, lr: 0.00036070, epoch_time: 80.0min
+Epoch:[1/1](12200/32214), loss: 6.4839, text: 2.0538, audio: 4.4301, lr: 0.00035867, epoch_time: 80.0min
+Epoch:[1/1](12300/32214), loss: 6.5789, text: 2.0334, audio: 4.5455, lr: 0.00035663, epoch_time: 79.0min
+Epoch:[1/1](12400/32214), loss: 6.9137, text: 2.0330, audio: 4.8807, lr: 0.00035458, epoch_time: 79.0min
+Epoch:[1/1](12500/32214), loss: 7.1982, text: 2.3774, audio: 4.8208, lr: 0.00035252, epoch_time: 79.0min
+Epoch:[1/1](12600/32214), loss: 6.6369, text: 2.0804, audio: 4.5564, lr: 0.00035046, epoch_time: 78.0min
+Epoch:[1/1](12700/32214), loss: 6.2549, text: 1.8930, audio: 4.3618, lr: 0.00034839, epoch_time: 78.0min
+Epoch:[1/1](12800/32214), loss: 6.8200, text: 2.3692, audio: 4.4508, lr: 0.00034631, epoch_time: 77.0min
+Epoch:[1/1](12900/32214), loss: 6.4311, text: 2.0379, audio: 4.3932, lr: 0.00034423, epoch_time: 77.0min
+Epoch:[1/1](13000/32214), loss: 6.9340, text: 2.1064, audio: 4.8276, lr: 0.00034214, epoch_time: 76.0min
+Epoch:[1/1](13100/32214), loss: 6.2142, text: 1.8194, audio: 4.3948, lr: 0.00034004, epoch_time: 76.0min
+Epoch:[1/1](13200/32214), loss: 6.5180, text: 2.0006, audio: 4.5174, lr: 0.00033794, epoch_time: 76.0min
+Epoch:[1/1](13300/32214), loss: 6.6701, text: 2.3247, audio: 4.3454, lr: 0.00033583, epoch_time: 75.0min
+Epoch:[1/1](13400/32214), loss: 6.3778, text: 1.8947, audio: 4.4831, lr: 0.00033371, epoch_time: 75.0min
+Epoch:[1/1](13500/32214), loss: 6.7873, text: 1.9661, audio: 4.8213, lr: 0.00033159, epoch_time: 75.0min
+Epoch:[1/1](13600/32214), loss: 6.8127, text: 2.1150, audio: 4.6977, lr: 0.00032946, epoch_time: 74.0min
+Epoch:[1/1](13700/32214), loss: 6.6657, text: 1.9461, audio: 4.7197, lr: 0.00032733, epoch_time: 74.0min
+Epoch:[1/1](13800/32214), loss: 6.7482, text: 2.0040, audio: 4.7442, lr: 0.00032520, epoch_time: 73.0min
+Epoch:[1/1](13900/32214), loss: 6.4407, text: 1.9326, audio: 4.5081, lr: 0.00032305, epoch_time: 73.0min
+Epoch:[1/1](14000/32214), loss: 6.7566, text: 2.1277, audio: 4.6289, lr: 0.00032091, epoch_time: 73.0min
+Epoch:[1/1](14100/32214), loss: 6.4856, text: 2.0817, audio: 4.4039, lr: 0.00031876, epoch_time: 72.0min
+Epoch:[1/1](14200/32214), loss: 6.1849, text: 1.8951, audio: 4.2899, lr: 0.00031660, epoch_time: 72.0min
+Epoch:[1/1](14300/32214), loss: 6.8911, text: 2.1247, audio: 4.7665, lr: 0.00031445, epoch_time: 71.0min
+Epoch:[1/1](14400/32214), loss: 7.1488, text: 1.9788, audio: 5.1700, lr: 0.00031228, epoch_time: 71.0min
+Epoch:[1/1](14500/32214), loss: 6.6733, text: 2.0797, audio: 4.5936, lr: 0.00031012, epoch_time: 71.0min
+Epoch:[1/1](14600/32214), loss: 6.7381, text: 2.0059, audio: 4.7322, lr: 0.00030795, epoch_time: 70.0min
+Epoch:[1/1](14700/32214), loss: 6.6287, text: 2.0261, audio: 4.6026, lr: 0.00030578, epoch_time: 70.0min
+Epoch:[1/1](14800/32214), loss: 6.0785, text: 1.7104, audio: 4.3681, lr: 0.00030360, epoch_time: 69.0min
+Epoch:[1/1](14900/32214), loss: 6.1509, text: 1.7092, audio: 4.4418, lr: 0.00030142, epoch_time: 69.0min
+Epoch:[1/1](15000/32214), loss: 7.1234, text: 2.1080, audio: 5.0153, lr: 0.00029924, epoch_time: 68.0min
+Epoch:[1/1](15100/32214), loss: 6.5680, text: 1.9923, audio: 4.5757, lr: 0.00029706, epoch_time: 68.0min
+Epoch:[1/1](15200/32214), loss: 6.6336, text: 2.0308, audio: 4.6028, lr: 0.00029488, epoch_time: 68.0min
+Epoch:[1/1](15300/32214), loss: 6.5197, text: 1.9587, audio: 4.5610, lr: 0.00029269, epoch_time: 67.0min
+Epoch:[1/1](15400/32214), loss: 6.4533, text: 1.9995, audio: 4.4538, lr: 0.00029050, epoch_time: 67.0min
+Epoch:[1/1](15500/32214), loss: 6.5161, text: 1.8587, audio: 4.6574, lr: 0.00028831, epoch_time: 67.0min
+Epoch:[1/1](15600/32214), loss: 6.2610, text: 1.8796, audio: 4.3814, lr: 0.00028612, epoch_time: 66.0min
+Epoch:[1/1](15700/32214), loss: 6.6368, text: 1.8947, audio: 4.7421, lr: 0.00028393, epoch_time: 66.0min
+Epoch:[1/1](15800/32214), loss: 6.2546, text: 1.9834, audio: 4.2712, lr: 0.00028174, epoch_time: 65.0min
+Epoch:[1/1](15900/32214), loss: 6.6298, text: 2.0333, audio: 4.5965, lr: 0.00027954, epoch_time: 65.0min
+Epoch:[1/1](16000/32214), loss: 6.3695, text: 2.0225, audio: 4.3471, lr: 0.00027735, epoch_time: 64.0min
+Epoch:[1/1](16100/32214), loss: 6.5728, text: 2.0173, audio: 4.5555, lr: 0.00027515, epoch_time: 64.0min
+Epoch:[1/1](16200/32214), loss: 6.7855, text: 2.1450, audio: 4.6405, lr: 0.00027296, epoch_time: 64.0min
+Epoch:[1/1](16300/32214), loss: 6.4539, text: 2.0022, audio: 4.4517, lr: 0.00027077, epoch_time: 63.0min
+Epoch:[1/1](16400/32214), loss: 6.5999, text: 2.1048, audio: 4.4951, lr: 0.00026857, epoch_time: 63.0min
+Epoch:[1/1](16500/32214), loss: 6.7210, text: 2.1172, audio: 4.6038, lr: 0.00026638, epoch_time: 62.0min
+Epoch:[1/1](16600/32214), loss: 6.6230, text: 1.9702, audio: 4.6528, lr: 0.00026419, epoch_time: 62.0min
+Epoch:[1/1](16700/32214), loss: 6.2583, text: 1.8552, audio: 4.4031, lr: 0.00026200, epoch_time: 62.0min
+W0509 20:36:21.736000 2263059 site-packages/torch/distributed/elastic/agent/server/api.py:739] Received Signals.SIGTERM death signal, shutting down workers
+Traceback (most recent call last):
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 308, in launch_agent
+    result = agent.run()
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 731, in run
+    result = self._invoke_run(role)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 908, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2263059 got signal: 15
+W0509 23:24:14.322000 2539183 site-packages/torch/distributed/elastic/agent/server/api.py:739] Received Signals.SIGTERM death signal, shutting down workers
+W0509 23:24:14.324000 2539183 site-packages/torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2539407 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 308, in launch_agent
+    result = agent.run()
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 731, in run
+    result = self._invoke_run(role)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 908, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2539183 got signal: 15
+
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 208/208 [00:00<00:00, 2959.90it/s]
+Model Params: 113.13M
+Trainable: 113.13M | Mode: all | Freeze: none | Compile: off
+Epoch:[1/1](100/32214), loss: 12.6349, text: 5.8157, audio: 6.8192, lr: 0.00049999, epoch_time: 154.0min
+Epoch:[1/1](200/32214), loss: 12.0781, text: 5.3405, audio: 6.7376, lr: 0.00049996, epoch_time: 143.0min
+Epoch:[1/1](300/32214), loss: 10.9318, text: 4.4271, audio: 6.5048, lr: 0.00049990, epoch_time: 138.0min
+Epoch:[1/1](400/32214), loss: 10.7208, text: 4.2550, audio: 6.4658, lr: 0.00049983, epoch_time: 136.0min
+Epoch:[1/1](500/32214), loss: 10.3792, text: 4.2689, audio: 6.1103, lr: 0.00049973, epoch_time: 133.0min
+Epoch:[1/1](600/32214), loss: 10.1009, text: 3.9561, audio: 6.1447, lr: 0.00049961, epoch_time: 132.0min
+W0509 23:27:55.953000 2539713 site-packages/torch/distributed/elastic/agent/server/api.py:739] Received Signals.SIGTERM death signal, shutting down workers
+Traceback (most recent call last):
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 308, in launch_agent
+    result = agent.run()
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 731, in run
+    result = self._invoke_run(role)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 908, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2539713 got signal: 15

@@ -22,6 +22,8 @@ node_modules/
 # Local logs / outputs
 logs/
 *.log
+# The sanitised WZB history archive intentionally includes its historical launcher logs.
+!wzb-v1-v6-history/**/*.log
 out/
 prep_data/
 webchat.log

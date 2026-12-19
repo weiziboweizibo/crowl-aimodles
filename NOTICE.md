@@ -11,6 +11,7 @@ This is a curated public extract (2026-12-19) from the internal `技术储备` (
 | `ced64k-local-infer/` | `local_ced_infer/` in the project workspace (same code family as the CED research branch) | Selected `ced_train.py`, `chat_server.py`, Windows launch/stop scripts and `ui.png`; excluded old logs and session outputs. Model/tokenizer paths made relative and overridable via env vars; added README and requirements. |
 | `qwen3.8-27b-deploy/` | `技术储备/12_部署_Qwen3.8-27B/` | Kept deployment scripts, benchmark scripts, reports, webchat and screenshots. Replaced private host IPs / absolute server paths with localhost/configuration placeholders; made start scripts use env vars; made the webchat proxy bind to loopback by default. Added README and requirements. |
 | `Crowl技术储备全书_2026-12_v1.5_开源版.pdf` | Internal `Crowl技术储备全书_2026-12` v1.5 PDF | Open-source redacted edition rebuilt from a sanitised source copy: internal absolute paths replaced with `DATA/`/`HDD/`/`HOME/`/`USER_HOME/`; loopback addresses written as `localhost`/“所有网卡”; synthetic test marker neutralised; security-incident section generalised; figures that embedded private paths regenerated. Technical numbers and conclusions retained. No build source or DOCX is published. |
+| `wzb-v1-v6-history/` | `技术储备/11_历史实验_WZB_v1-v6/` | Sanitised copy of the 643-file historical snapshot: private IPv4s, hostnames, account names, password literals, local/home/mount paths and internal storage roots replaced with `REDACTED_*`/`*_ROOT` placeholders; one IP-named script renamed to `check_legacy_server.py`; added an archive README, upstream notice and MiniMind-O Apache-2.0 license. Weights/datasets were not present and were not copied. |
 
 The book's source/build tree `技术储备全书_2026-12/_build`, its DOCX and the rest of `技术储备/` (including 32B/54B/6-level corpora, L6/L5+L6 checkpoints, SFT branches, server manifests, raw train logs, index and personal work notes) are **not** part of this public bundle. Only the redacted v1.5 PDF is included; see table above.
 
@@ -23,7 +24,7 @@ The book's source/build tree `技术储备全书_2026-12/_build`, its DOCX and t
 
 ## 3. Third-party software and models
 
-The repository does not vendor the following; it imports or interoperates with them. Check upstream versions and licenses before redistribution.
+The repository includes MiniMind-O upstream materials inside `wzb-v1-v6-history/` (Apache-2.0; see below); the other components in this table are imported or interoperated with rather than vendored. Check upstream versions and licenses before redistribution.
 
 | Component | Used by | Upstream license |
 |---|---|---|
@@ -36,6 +37,7 @@ The repository does not vendor the following; it imports or interoperates with t
 | vLLM | Qwen deployment scripts (installed separately) | Apache-2.0 |
 | Qwen3.8-27B model weights | Qwen deployment (not included) | upstream Qwen model license; consult official release |
 | CED / Crowl-WM / Crowl-0.38B model weights | not included | the project's own release terms; ask the maintainers before redistribution |
+| MiniMind / MiniMind-O / MiniMind-V upstream README, figures and derived code | `wzb-v1-v6-history/` | Apache-2.0; copy at `wzb-v1-v6-history/结果与日志/LICENSE`; see archive `UPSTREAM_NOTICES.md` |
 
 `crowl-wm/code/env/threejs_env/package.json` is itself licensed GPL-3.0-only and declares the dependency `three` (MIT). The tokenizer files are included as part of the inference package; they were produced by the project, not copied from a third-party model.
 
@@ -44,4 +46,5 @@ The repository does not vendor the following; it imports or interoperates with t
 - Public docs no longer contain private server IPs, root logins, personal home-directory paths or internal host aliases.
 - The Qwen web UI defaults to loopback and no longer includes the original internal LAN firewalld rule. It still has **no authentication**; see [`SECURITY.md`](SECURITY.md).
 - Raw train logs and working memory were excluded from the public bundle because they contain machine-local paths and unrelated development notes. If you need the underlying logs for replication, use the original private archive under its own access controls.
-- No API keys or credentials were found in the selected files at packaging time, but this is a research extract, not a security audit of every dependency.
+- Public copies contain no API keys or credential literals. The historical WZB snapshot did contain private credential literals in its originals; they were removed before publishing. This is a research extract, not a security audit of every dependency.
+- `wzb-v1-v6-history/` originally contained numerous private-IP, account, password and home-path literals in historical scripts/logs. These were replaced in the public copy; its README and `PRIVACY_AUDIT.md` record the placeholders and the pre-existing syntax failures. Its upstream attribution handle `jingyaogong` is retained deliberately.

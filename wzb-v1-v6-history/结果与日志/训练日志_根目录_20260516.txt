@@ -1,0 +1,200 @@
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [155,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [156,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [157,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [158,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [159,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [0,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [1,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [2,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [3,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [4,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [5,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [6,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [7,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [8,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [9,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [10,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [11,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [12,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [13,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [14,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [15,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [16,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [17,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [18,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [19,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [20,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [21,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [22,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [23,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [24,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [25,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [26,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [27,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [28,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [29,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [30,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [27,0,0], thread: [31,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+
+Traceback (most recent call last):
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/trainer/train_sft_bri_ctm_pi.py", line 619, in <module>
+
+    main()
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/trainer/train_sft_bri_ctm_pi.py", line 591, in main
+
+    avg_loss = train_epoch_ctm_pi(
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/trainer/train_sft_bri_ctm_pi.py", line 235, in train_epoch_ctm_pi
+
+    output = model(
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+
+    return self._call_impl(*args, **kwargs)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+
+    return forward_call(*args, **kwargs)
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/model/model_bri_ctm_pi_a2a_moe.py", line 1107, in forward
+
+    talker_in, _ = layer(talker_in, tau=tau, **args)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+
+    return self._call_impl(*args, **kwargs)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+
+    return forward_call(*args, **kwargs)
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/model/model_bri_ctm_pi_a2a_moe.py", line 740, in forward
+
+    output = output + self.mlp(self.post_layernorm(output))
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+
+    return self._call_impl(*args, **kwargs)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+
+    return forward_call(*args, **kwargs)
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/model/model_bri_ctm_pi_a2a_moe.py", line 446, in forward
+
+    return self._forward_with_reroute(
+
+  File "DATA_ROOT/minimind-o/minimind-o-master/model/model_bri_ctm_pi_a2a_moe.py", line 506, in _forward_with_reroute
+
+    if not candidate_mask.any():
+
+torch.AcceleratorError: CUDA error: device-side assert triggered
+
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+
+E0516 09:24:23.985000 3286747 site-packages/torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 3286967) of binary: /REDACTED_HOME/anaconda3/envs/minimind-o/bin/python3.10
+
+Traceback (most recent call last):
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/bin/torchrun", line 6, in <module>
+
+    sys.exit(main())
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+
+    return f(*args, **kwargs)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 990, in main
+
+    run(args)
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/run.py", line 981, in run
+
+    elastic_launch(
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+
+    return launch_agent(self._config, self._entrypoint, list(args))
+
+  File "/REDACTED_HOME/anaconda3/envs/minimind-o/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+
+    raise ChildFailedError(
+
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+
+============================================================
+
+train_sft_bri_ctm_pi.py FAILED
+
+------------------------------------------------------------
+
+Failures:
+
+  <NO_OTHER_FAILURES>
+
+------------------------------------------------------------
+
+Root Cause (first observed failure):
+
+[0]:
+
+  time      : 2026-05-16_09:24:23
+
+  host      : localhost.localdomain
+
+  rank      : 0 (local_rank: 0)
+
+  exitcode  : 1 (pid: 3286967)
+
+  error_file: <N/A>
+
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+
+============================================================
+

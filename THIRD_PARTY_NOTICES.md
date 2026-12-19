@@ -14,6 +14,7 @@ summarises the main dependencies; full provenance and license notes are in
 | `transformers` | Qwen long-context preparation | Apache-2.0 |
 | vLLM | Qwen deployment scripts (not vendored) | Apache-2.0 |
 | Qwen3.8-27B weights | Qwen deployment (not included) | upstream Qwen model license; consult official release |
+| MiniMind / MiniMind-O / MiniMind-V upstream README, figures and derived code | `wzb-v1-v6-history/` | Apache-2.0; license copy in `wzb-v1-v6-history/结果与日志/LICENSE` |
 
 Model weights, datasets and checkpoints are **not** included in this bundle.
 No third-party license is replaced or supplemented by this repository's GNU GPLv3

@@ -5,11 +5,11 @@
 
 # Crowl / pet_ai — 技术储备开源精选
 
-> **English abstract**: A curated, self-contained subset of the pet_ai technical archive: a 3D latent world-model prototype, a 0.38B recursive-LM inference package with a local GUI, a local CED64K inference demo, and a Qwen3.8-27B single-GPU deployment kit. Model weights, training data, private logs and unfinished experiments are **not** included. Original code and documentation in this repository are licensed under **GNU GPLv3 (GPL-3.0-only)**; third-party components keep their own licenses. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md).
+> **English abstract**: A curated, self-contained subset of the pet_ai technical archive: a 3D latent world-model prototype, a 0.38B recursive-LM inference package with a local GUI, a local CED64K inference demo, a Qwen3.8-27B single-GPU deployment kit, and a sanitised historical WZB v1–v6 experiment archive. Model weights, training data, private logs and unfinished experiments are **not** included. Original code and documentation in this repository are licensed under **GNU GPLv3 (GPL-3.0-only)**; third-party components keep their own licenses. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md).
 
 这个开源了一部分，剩余部分需要处理一下再发，模型权重我等在HF上建立仓库了再发，这些可能需要等挺久，因为现在时间有点少，刚考完月考还要考期末了
 
-## 包含的 4 个项目
+## 包含的 4 个项目与历史档案
 
 | 目录 | 是什么 | 状态 / 你需要自备 | 详细说明 |
 |---|---|---|---|
@@ -21,6 +21,8 @@
 为什么是这四个：它们分别覆盖 **自研架构研究（世界模型）→ 自研基座推理（0.38B）→ 编解码本地推理（CED）→ 外部模型部署工程（Qwen）**，且都有相对完整的入口代码、README 与可核对的边界。完整取舍与未纳入清单见 [`SELECTION.md`](SELECTION.md)。
 
 **附带文档**：[`Crowl技术储备全书_2026-12_v1.5_开源版.pdf`](Crowl技术储备全书_2026-12_v1.5_开源版.pdf)（237 页，v1.5 的开源脱敏版）。它保留研究方法、数据和结论，但把内部绝对路径改为占位符（`DATA/`、`HDD/`、`HOME/`、`USER_HOME/`）、回环地址写作 `localhost`、测试口令改为中性标记，并把 13.5 节的安全事件只保留治理教训；详见 [`PRIVACY_AUDIT.md`](PRIVACY_AUDIT.md)。**书稿源文件、图表构建目录、私有审校记录仍不公开。**
+
+**历史档案**：[`wzb-v1-v6-history/`](wzb-v1-v6-history/README.md)（原始 643 个文件，约 6.39 MB；公开版含新增说明/上游许可共 646 个文件）。这是 WZB v1–v6 的早期研究快照：BriLLM/CTM 融合、v5.x 分段/无限上下文、CrowL-Nano v6.x 的设计、训练/模型代码、结果图、训练日志与历史运维脚本。公开副本已将私有 IP、主机名、账号、口令和内部路径替换为占位符，并保留上游 MiniMind-O 的 Apache-2.0 署名与许可；**不含模型权重、数据集或可连接原集群的凭据**。详见 [档案 README](wzb-v1-v6-history/README.md) 与 [PRIVACY_AUDIT](PRIVACY_AUDIT.md)。
 
 ## 快速验证（不需要下载大权重）
 
@@ -40,7 +42,7 @@ world-model 的完整采集/训练/模拟命令见 [crowl-wm/README.md](crowl-wm
 - **不包含模型权重**：Crowl-WM checkpoints（约 2.2GB）、Crowl-0.38B 推理权重（约 1.45GB）、CED64K checkpoint（约 4.4GB）、Qwen3.8-27B 权重（几十 GB）均未随库发布。权重/第三方模型的权利和许可以各自来源为准。
 - **不包含训练语料与数据分片**：32B / 54B / 6 级语料、CED 新 16B、旧 16B 等只存在于原实验环境，体积、来源许可与可分发性都不适合放进这里。
 - **不包含 CED64K SFT 的失败实验账本与未完成分支**：那部分仍在迭代（39 个 SFT 实验没有 PASS，评分/复读问题未解），不适合作为“成熟开源项目”发布；详见 [`SELECTION.md`](SELECTION.md)。
-- **不包含内部服务器日志、个人路径、主机地址、私有归档、原始工作记忆**：公开版只保留可公开发布的代码与脱敏技术报告。
+- **不包含未脱敏的内部服务器日志、私有归档、原始工作记忆**：公开版只保留可公开发布的代码与脱敏技术报告；随 `wzb-v1-v6-history/` 收录的历史训练日志和脚本已做脱敏。
 - **不包含书稿源文件与构建目录**：只随包提供上面的**脱敏版 PDF**；原始 DOCX、`_build` 构建机、审校记录与未脱敏版本不公开。
 
 ## 安全与正确使用

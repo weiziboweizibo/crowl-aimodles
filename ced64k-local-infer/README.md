@@ -52,4 +52,4 @@ POST /api/chat
 
 ## 依赖与许可
 
-`torch>=2.2`、`tokenizers>=0.15`、`numpy>=1.24`。代码与文档按根目录 `LICENSE` 授权；权重如另行获取，请以其原始发布条款为准。
+`torch>=2.2`、`tokenizers>=0.15`、`numpy>=1.24`。本包原创代码与文档按根目录 `LICENSE` 的 **GNU GPLv3（GPL-3.0-only）** 授权；权重如另行获取，请以其原始发布条款为准。

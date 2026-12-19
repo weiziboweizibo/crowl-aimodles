@@ -10,5 +10,5 @@
   "dependencies": {
     "three": "^0.160.0"
   },
-  "license": "MIT"
+  "license": "GPL-3.0-only"
 }

@@ -16,6 +16,6 @@ summarises the main dependencies; full provenance and license notes are in
 | Qwen3.8-27B weights | Qwen deployment (not included) | upstream Qwen model license; consult official release |
 
 Model weights, datasets and checkpoints are **not** included in this bundle.
-No third-party license is replaced or supplemented by this repository's MIT
-license for original code. If you redistribute a package, retain its notices
+No third-party license is replaced or supplemented by this repository's GNU GPLv3
+license for original code and documentation. If you redistribute a package, retain its notices
 and check the exact upstream version's license.

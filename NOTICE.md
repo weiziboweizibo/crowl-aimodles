@@ -14,10 +14,10 @@ This is a curated public extract (2026-12-19) from the internal `技术储备` (
 
 The book's source/build tree `技术储备全书_2026-12/_build`, its DOCX and the rest of `技术储备/` (including 32B/54B/6-level corpora, L6/L5+L6 checkpoints, SFT branches, server manifests, raw train logs, index and personal work notes) are **not** part of this public bundle. Only the redacted v1.5 PDF is included; see table above.
 
-## 2. Copyright and documentation license
+## 2. Copyright and license
 
-- **Code** in this repository: MIT — see [`LICENSE`](LICENSE).
-- **Original documentation and reports** in this repository (`README.md`, `SELECTION.md`, `NOTICE.md`, `SECURITY.md`, package READMEs, `crowl-wm/docs/research-report.md`): CC BY 4.0, unless a third-party notice says otherwise. You may share and adapt with attribution.
+- **Original code and documentation in this repository** (`README.md`, `SELECTION.md`, `NOTICE.md`, `SECURITY.md`, package READMEs, `crowl-wm/docs/research-report.md`, scripts, screenshots, PDF and manifests): **GNU General Public License v3.0 only (SPDX: GPL-3.0-only)** — see [`LICENSE`](LICENSE). Copyright (C) 2026 weiziboweizibo. You may copy, modify and redistribute under the terms of that license.
+- **Third-party components** (e.g. Three.js, PyTorch, tokenizers, vLLM, Qwen model weights) remain under their own licenses; see the table in section 3. Deliberately excluded model weights/datasets are not licensed by this repository.
 - **Model weights / datasets**: not included. Any separately obtained weights remain subject to their original terms. Nothing in this repository grants rights to redistribute a checkpoint, corpus or third-party model.
 - The internal archive was used as a factual source; public text was edited for paths, host details and packaging. Results and measured numbers in the research report are reproduced from that archive. If a number is disputed, the limitations in the report should be read before treating it as a general benchmark.
 
@@ -37,7 +37,7 @@ The repository does not vendor the following; it imports or interoperates with t
 | Qwen3.8-27B model weights | Qwen deployment (not included) | upstream Qwen model license; consult official release |
 | CED / Crowl-WM / Crowl-0.38B model weights | not included | the project's own release terms; ask the maintainers before redistribution |
 
-`crowl-wm/code/env/threejs_env/package.json` declares the dependency `three` (MIT). The tokenizer files are included as part of the inference package; they were produced by the project, not copied from a third-party model.
+`crowl-wm/code/env/threejs_env/package.json` is itself licensed GPL-3.0-only and declares the dependency `three` (MIT). The tokenizer files are included as part of the inference package; they were produced by the project, not copied from a third-party model.
 
 ## 4. Security and privacy edits
 

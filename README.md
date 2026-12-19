@@ -5,7 +5,7 @@
 
 # Crowl / pet_ai — 技术储备开源精选
 
-> **English abstract**: A curated, self-contained subset of the pet_ai technical archive: a 3D latent world-model prototype, a 0.38B recursive-LM inference package with a local GUI, a local CED64K inference demo, and a Qwen3.8-27B single-GPU deployment kit. Model weights, training data, private logs and unfinished experiments are **not** included. Code is MIT-licensed; see [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md).
+> **English abstract**: A curated, self-contained subset of the pet_ai technical archive: a 3D latent world-model prototype, a 0.38B recursive-LM inference package with a local GUI, a local CED64K inference demo, and a Qwen3.8-27B single-GPU deployment kit. Model weights, training data, private logs and unfinished experiments are **not** included. Original code and documentation in this repository are licensed under **GNU GPLv3 (GPL-3.0-only)**; third-party components keep their own licenses. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md).
 
 这个开源了一部分，剩余部分需要处理一下再发，模型权重我等在HF上建立仓库了再发，这些可能需要等挺久，因为现在时间有点少，刚考完月考还要考期末了
 
@@ -51,8 +51,7 @@ world-model 的完整采集/训练/模拟命令见 [crowl-wm/README.md](crowl-wm
 
 ## 许可、引用与来源
 
-- **代码**：MIT，见 [`LICENSE`](LICENSE)。
-- **本仓库文档/报告**：CC BY 4.0（除非另有说明），见 [`NOTICE.md`](NOTICE.md)。
+- **本仓库的原创代码与文档/报告**：**GNU General Public License v3.0 only（GPL-3.0-only）**，见 [`LICENSE`](LICENSE) 与 [`NOTICE.md`](NOTICE.md)。Copyright (C) 2026 weiziboweizibo。
 - **第三方与上游**：PyTorch、HuggingFace tokenizers、NumPy、Three.js、vLLM、Qwen3.8-27B 等各自遵循上游许可，详见 [`NOTICE.md`](NOTICE.md) 与各项目 README。
 - **隐私清理**：脱敏范围、检查项、PNG 元数据与词表检查见 [`PRIVACY_AUDIT.md`](PRIVACY_AUDIT.md)。
 - **来源**：内部「技术储备」档案；每个包对应关系见 [`NOTICE.md`](NOTICE.md)。公开版已移除主机地址、个人路径和调试日志；原文中的数字与限制未改写。

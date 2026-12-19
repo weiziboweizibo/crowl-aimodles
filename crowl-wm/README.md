@@ -79,4 +79,4 @@ python world_model/simulate.py --ckpt path/to/ckpt.pt --steps 120 --demo
 
 ## 许可
 
-代码与文档按根目录 [`LICENSE`](../LICENSE)（MIT）授权；Three.js 依其 MIT 许可，见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。checkpoint 与原始数据未发布。
+本包原创代码与文档按根目录 [`LICENSE`](../LICENSE) 的 **GNU GPLv3（GPL-3.0-only）** 授权；Three.js 依其自身的 MIT 许可，见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。checkpoint 与原始数据未发布。

@@ -6,7 +6,7 @@
 > **公开版说明**
 > - 本目录含推理代码、GUI、词表与说明；**不包含模型权重 `ckpt_cf_infer.pt`（约 1.45GB）**。把权重放到本目录后即可运行（见下）。
 > - 这是 **0.38B 的基座续写模型**，不是 1.8248B 的 Crowl-2B，也不是对话模型。命名沿革：原内部称 CF / CrowL-Fusion，公开版按书稿的展示名写作 Crowl-0.38B；代码中仍保留 `CF` 标识。
-> - 训练数据、checkpoint 的原始记录与权重许可见根目录 `NOTICE.md`；依赖与许可证见 `THIRD_PARTY_NOTICES.md`。
+> - 训练数据、checkpoint 的原始记录与权重许可见根目录 `NOTICE.md`；本包原创代码与文档按根目录 `LICENSE` 的 **GNU GPLv3（GPL-3.0-only）** 授权；第三方依赖见 `THIRD_PARTY_NOTICES.md`。
 
 > ⚠️ 这是**基座模型（base LM）**，能力是**文本续写**，不是对话模型，
 > 也没有 chat template。直接问它问题不会得到问答式回答，只会续写。

@@ -45,4 +45,4 @@ export CUDA_VISIBLE_DEVICES=0        # 原实验用 GPU1；按机器调整
 
 ## 依赖与许可
 
-Python：见 `requirements.txt`。vLLM、Qwen3.8-27B 权重、PyTorch 等各自遵循上游许可（见根目录 `THIRD_PARTY_NOTICES.md`）。本清单中的原创脚本/文档按根目录 `LICENSE` 授权。
+Python：见 `requirements.txt`。vLLM、Qwen3.8-27B 权重、PyTorch 等各自遵循上游许可（见根目录 `THIRD_PARTY_NOTICES.md`）。本清单中的原创脚本/文档按根目录 `LICENSE` 的 **GNU GPLv3（GPL-3.0-only）** 授权。

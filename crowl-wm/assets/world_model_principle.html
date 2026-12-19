@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>世界模型运行原理 · World Model</title>
+<style>
+  :root{
+    --bg:#f4fafe; --panel:#ffffff; --primary:#1c7ed6; --primary-soft:#e7f3fd;
+    --accent:#74c0fc; --text:#1f3b54; --muted:#5b7a96; --border:#d8e8f6;
+    --green:#2f9e44; --amber:#e8a33d; --radius:14px;
+    --shadow:0 4px 18px rgba(28,126,214,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+  header.hero{
+    background:linear-gradient(135deg,#e8f4ff 0%,#f4fafe 60%);
+    border-bottom:1px solid var(--border);padding:54px 0 46px;margin-bottom:34px;
+  }
+  .hero .wrap{padding-bottom:0}
+  .badge{display:inline-block;background:var(--primary-soft);color:var(--primary);
+    font-size:13px;font-weight:600;padding:5px 13px;border-radius:999px;letter-spacing:.5px}
+  h1{font-size:34px;margin:16px 0 8px;font-weight:800;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:16px;max-width:760px}
+  h2{font-size:23px;margin:46px 0 14px;font-weight:750;display:flex;align-items:center;gap:10px}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+    background:var(--primary);color:#fff;border-radius:9px;font-size:15px;font-weight:700;flex:none}
+  h3{font-size:17px;margin:22px 0 8px;color:var(--primary);font-weight:700}
+  p{margin:9px 0;color:#33536e}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px 26px;box-shadow:var(--shadow);margin:18px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+  .kv{font-size:14px;color:var(--muted)}
+  .kv b{color:var(--text);font-weight:650}
+  code{background:var(--primary-soft);color:#0b5aa0;padding:2px 7px;border-radius:6px;
+    font-family:"SFMono-Regular",Consolas,monospace;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border)}
+  th{color:var(--primary);font-weight:700;background:var(--primary-soft);border-radius:8px 8px 0 0}
+  td b{color:var(--text)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .pill.g{background:#e6f7ec;color:var(--green)}
+  .pill.a{background:#fdf2e0;color:var(--amber)}
+  .pill.b{background:var(--primary-soft);color:var(--primary)}
+  .flow{width:100%;height:auto;display:block}
+  .note{background:#fff;border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;
+    color:#3a5a73;font-size:14.5px;margin:14px 0}
+  .formula{background:#0f2c45;color:#cfe8ff;font-family:"SFMono-Regular",Consolas,monospace;
+    font-size:14px;padding:14px 18px;border-radius:10px;overflow-x:auto;margin:12px 0}
+  .formula .c{color:#7cc4f0}
+  .demo-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+  button.play{background:var(--primary);color:#fff;border:none;padding:11px 22px;border-radius:10px;
+    font-size:15px;font-weight:650;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+  button.play:hover{background:#1565b3;transform:translateY(-1px)}
+  button.play:disabled{background:#aacbe6;cursor:default;transform:none}
+  .stage-label{font-weight:700;color:var(--primary);font-size:15px}
+  .vox-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+  @media(max-width:760px){.vox-pair{grid-template-columns:1fr;text-align:center}}
+  .arrow{font-size:30px;color:var(--accent);text-align:center}
+  .action-badge{background:var(--primary-soft);color:var(--primary);border:1px dashed var(--primary);
+    padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap}
+  svg.grid-svg{width:100%;height:auto;background:#fbfdff;border:1px solid var(--border);border-radius:10px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px;padding-top:22px;border-top:1px solid var(--border)}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .reveal{opacity:0;transform:translateY(14px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">CrowL-WM · 世界模型</span>
+    <h1>世界模型运行原理</h1>
+    <p class="sub">一个「动作条件 · 3D 潜空间」世界模型：输入<b>当前 3D 场景 + 动作</b>，预测<b>下一刻的 3D 场景</b>。
+    基于 DreamerV3 式 RSSM，端到端训练，真 3D 进 → 真 3D 出。</p>
+    <div class="tag-row">
+      <span class="pill b">RSSM 递归状态</span>
+      <span class="pill b">3D CNN 编解码</span>
+      <span class="pill b">体素观测 (4,16,16,16)</span>
+      <span class="pill b">λ-return 策略</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. 什么是世界模型 -->
+  <h2><span class="num">1</span>什么是世界模型</h2>
+  <div class="card reveal">
+    <p>世界模型（World Model）是一个「可学习的模拟器」：它在<strong>潜空间</strong>里学会世界的运转规律，
+    给定当前状态与一个动作，就能<strong>预测下一时刻的状态</strong>，而无需真的在真实环境里执行。</p>
+    <p>本项目的核心目标就是标题那句话 —— <b>「模拟世界下一刻发生什么」</b>：
+    把环境渲染成 3D 体素场景，喂给模型，它输出「施加某个动作后，世界会变成什么样」。</p>
+    <svg class="flow" viewBox="0 0 920 150" role="img" aria-label="_world_model_io">
+      <defs>
+        <linearGradient id="gI" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e7f3fd"/><stop offset="1" stop-color="#bfe0fb"/>
+        </linearGradient>
+        <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#1c7ed6"/>
+        </marker>
+      </defs>
+      <rect x="40" y="45" width="170" height="60" rx="12" fill="url(#gI)" stroke="#1c7ed6"/>
+      <text x="125" y="72" text-anchor="middle" font-size="15" fill="#0b5aa0" font-weight="700">当前 3D 场景 oₜ</text>
+      <text x="125" y="92" text-anchor="middle" font-size="12" fill="#3a5a73">体素 (4,16,16,16)</text>
+
+      <rect x="375" y="45" width="170" height="60" rx="12" fill="#1c7ed6"/>
+      <text x="460" y="72" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">世界模型</text>
+      <text x="460" y="92" text-anchor="middle" font-size="12" fill="#d6ecff">3D 潜空间 RSSM</text>
+
+      <rect x="710" y="45" width="170" height="60" rx="12" fill="url(#gI)" stroke="#1c7ed6"/>
+      <text x="795" y="72" text-anchor="middle" font-size="15" fill="#0b5aa0" font-weight="700">下一刻 3D 场景 oₜ₊₁</text>
+      <text x="795" y="92" text-anchor="middle" font-size="12" fill="#3a5a73">重建体素</text>
+
+      <!-- 动作 -->
+      <rect x="375" y="125" width="170" height="0" />
+      <line x1="300" y1="75" x2="372" y2="75" stroke="#1c7ed6" stroke-width="2.5" marker-end="url(#ar)"/>
+      <line x1="548" y1="75" x2="708" y2="75" stroke="#1c7ed6" stroke-width="2.5" marker-end="url(#ar)"/>
+      <rect x="250" y="18" width="120" height="34" rx="9" fill="#fdf2e0" stroke="#e8a33d"/>
+      <text x="310" y="40" text-anchor="middle" font-size="13" fill="#b9791f" font-weight="700">动作 aₜ</text>
+      <line x1="310" y1="52" x2="430" y2="70" stroke="#e8a33d" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    </svg>
+    <div class="note">「动作条件」是关键：没有动作输入就只能被动预测（forecasting）；
+    有了动作，模型才是可交互的「learned simulator」，可让智能体在内部反复试错。</div>
+  </div>
+
+  <!-- 2. 整体数据流 -->
+  <h2><span class="num">2</span>整体数据流：从 3D 环境到张量</h2>
+  <div class="card reveal">
+    <p>真实 3D 状态不靠相机像素，而是直接由自定义 Three.js 环境输出<strong>结构化物体列表</strong>
+    （位姿 / 尺寸 / 颜色 / 四元数），再由 <code>scene_raster.py</code> 栅格化成可训练的<strong>体素网格</strong>。
+    这比「2D 图像→3D」更干净、更省算力，且是真 3D 表征。</p>
+    <svg class="flow" viewBox="0 0 920 210" role="img" aria-label="pipeline">
+      <defs>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#3a5a73"/>
+        </marker>
+      </defs>
+      <!-- nodes -->
+      <g>
+        <rect x="20" y="80" width="150" height="56" rx="11" fill="#e7f3fd" stroke="#1c7ed6"/>
+        <text x="95" y="104" text-anchor="middle" font-size="14" fill="#0b5aa0" font-weight="700">Three.js 3D 环境</text>
+        <text x="95" y="123" text-anchor="middle" font-size="11.5" fill="#3a5a73">导航·拾取·投放任务</text>
+      </g>
+      <g>
+        <rect x="235" y="80" width="150" height="56" rx="11" fill="#fff" stroke="#74c0fc"/>
+        <text x="310" y="104" text-anchor="middle" font-size="14" fill="#1c7ed6" font-weight="700">结构化状态 JSON</text>
+        <text x="310" y="123" text-anchor="middle" font-size="11.5" fill="#3a5a73">objects:[pos,quat,size,color]</text>
+      </g>
+      <g>
+        <rect x="450" y="80" width="150" height="56" rx="11" fill="#fff" stroke="#74c0fc"/>
+        <text x="525" y="104" text-anchor="middle" font-size="14" fill="#1c7ed6" font-weight="700">scene_raster 体素化</text>
+        <text x="525" y="123" text-anchor="middle" font-size="11.5" fill="#3a5a73">四元数→局部坐标→栅格</text>
+      </g>
+      <g>
+        <rect x="665" y="80" width="150" height="56" rx="11" fill="#1c7ed6"/>
+        <text x="740" y="104" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">体素观测张量</text>
+        <text x="740" y="123" text-anchor="middle" font-size="11.5" fill="#d6ecff">(4,16,16,16) float32</text>
+      </g>
+      <line x1="170" y1="108" x2="233" y2="108" stroke="#3a5a73" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="385" y1="108" x2="448" y2="108" stroke="#3a5a73" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="600" y1="108" x2="663" y2="108" stroke="#3a5a73" stroke-width="2" marker-end="url(#ar2)"/>
+      <!-- 体素通道说明 -->
+      <g font-size="12.5" fill="#3a5a73">
+        <text x="665" y="160">通道 0：occupancy（占据）</text>
+        <text x="665" y="178">通道 1–3：r, g, b 颜色</text>
+      </g>
+      <text x="20" y="40" font-size="13" fill="#5b7a96" font-weight="600">世界尺寸 = 8.0，栅格分辨率 16³，每步一条 episode 含 200 步真实 3D 状态</text>
+    </svg>
+  </div>
+
+  <!-- 3. 核心 RSSM -->
+  <h2><span class="num">3</span>核心：RSSM 递归状态模型</h2>
+  <div class="card reveal">
+    <p>世界模型的「大脑」是 <b>RSSM（Recurrent State-Space Model）</b>：它把世界压缩成两部分状态，
+    并随动作时间步推进 ——</p>
+    <div class="grid2">
+      <div>
+        <h3>① 确定性状态 h（记忆）</h3>
+        <p>一条 GRU 递归链，记住长久上下文：</p>
+        <div class="formula"><span class="c">h</span>ₜ = GRU( [<span class="c">z</span>ₜ₋₁ , <span class="c">a</span>ₜ₋₁] , <span class="c">h</span>ₜ₋₁ )</div>
+        <p class="kv">维度 <b>deter = 256</b>，承载「发生了什么」的长期轨迹。</p>
+      </div>
+      <div>
+        <h3>② 随机状态 z（不确定）</h3>
+        <p>离散类别分布，刻画「下一步可能怎样」：</p>
+        <div class="formula">先验 <span class="c">z</span>ₜ ~ p(·|<span class="c">h</span>ₜ)　　有观测时
+后验 <span class="c">z</span>ₜ ~ q(·|<span class="c">h</span>ₜ,<span class="c">e</span>ₜ)</div>
+        <p class="kv"><b>stoch = 32</b> 维 × <b>classes = 16</b> → 潜变量 <code>z_dim = 512</code>。</p>
+      </div>
+    </div>
+
+    <h3>两种运行模式</h3>
+    <div class="grid2">
+      <div class="note" style="border-left-color:var(--green)">
+        <b style="color:var(--green)">观测阶段（observe）</b><br/>
+        有真实观测 eₜ：后验 z 同时用 <code>hₜ</code> 和 <code>eₜ</code> 推断，让潜状态贴合真实世界。
+      </div>
+      <div class="note" style="border-left-color:var(--amber)">
+        <b style="color:var(--amber)">想象阶段（imagine）</b><br/>
+        无观测、只给动作：用<b>先验</b> z ~ p(·|hₜ) 纯 rollout，在潜空间里「做梦」推演未来。
+      </div>
+    </div>
+
+    <svg class="flow" viewBox="0 0 920 250" role="img" aria-label="rssm_loop">
+      <defs>
+        <marker id="ar3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#1c7ed6"/>
+        </marker>
+      </defs>
+      <!-- t-1 -> t loop -->
+      <rect x="60" y="110" width="120" height="52" rx="10" fill="#e7f3fd" stroke="#1c7ed6"/>
+      <text x="120" y="132" text-anchor="middle" font-size="13" fill="#0b5aa0" font-weight="700">zₜ₋₁</text>
+      <text x="120" y="150" text-anchor="middle" font-size="11" fill="#3a5a73">随机态</text>
+
+      <rect x="230" y="110" width="120" height="52" rx="10" fill="#fff" stroke="#74c0fc"/>
+      <text x="290" y="132" text-anchor="middle" font-size="13" fill="#1c7ed6" font-weight="700">aₜ₋₁</text>
+      <text x="290" y="150" text-anchor="middle" font-size="11" fill="#3a5a73">动作</text>
+
+      <rect x="400" y="110" width="130" height="52" rx="10" fill="#1c7ed6"/>
+      <text x="465" y="132" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">hₜ = GRU</text>
+      <text x="465" y="150" text-anchor="middle" font-size="11" fill="#d6ecff">确定性态</text>
+
+      <rect x="585" y="110" width="130" height="52" rx="10" fill="#fff" stroke="#74c0fc"/>
+      <text x="650" y="132" text-anchor="middle" font-size="13" fill="#1c7ed6" font-weight="700">zₜ ~ p(·|hₜ)</text>
+      <text x="650" y="150" text-anchor="middle" font-size="11" fill="#3a5a73">先验采样</text>
+
+      <rect x="765" y="110" width="120" height="52" rx="10" fill="#e7f3fd" stroke="#1c7ed6"/>
+      <text x="825" y="132" text-anchor="middle" font-size="13" fill="#0b5aa0" font-weight="700">oₜ₊₁</text>
+      <text x="825" y="150" text-anchor="middle" font-size="11" fill="#3a5a73">解码重建</text>
+
+      <line x1="180" y1="136" x2="228" y2="136" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="350" y1="136" x2="398" y2="136" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="530" y1="136" x2="583" y2="136" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="715" y1="136" x2="763" y2="136" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ar3)"/>
+
+      <!-- encoder feed into posterior -->
+      <rect x="585" y="36" width="130" height="44" rx="9" fill="#fdf2e0" stroke="#e8a33d"/>
+      <text x="650" y="58" text-anchor="middle" font-size="12.5" fill="#b9791f" font-weight="700">eₜ 观测编码</text>
+      <line x1="650" y1="80" x2="650" y2="108" stroke="#e8a33d" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar3)"/>
+      <text x="585" y="22" font-size="12" fill="#b9791f" font-weight="600">观测阶段：后验 q(zₜ|hₜ,eₜ)</text>
+    </svg>
+  </div>
+
+  <!-- 4. 预测下一刻：运行原理总览 -->
+  <h2><span class="num">4</span>「预测下一刻」是怎么跑起来的</h2>
+  <div class="card reveal">
+    <p>把上面的部件串起来，模型做一次「向前推演」只需 5 步：</p>
+    <div class="grid3">
+      <div class="note"><b>① 编码</b><br/>Encoder3D（3D CNN）把体素场景 oₜ 压成 embed 向量 (256)。</div>
+      <div class="note"><b>② 推断潜态</b><br/>RSSM.observe：用 eₜ + hₜ 算<b>后验</b> zₜ，并刷新 hₜ。</div>
+      <div class="note"><b>③ 施加动作</b><br/>GRU 吃 [zₜ, aₜ] → 推进到 hₜ₊₁，先验采样 zₜ₊₁。</div>
+      <div class="note"><b>④ 解码</b><br/>Decoder3D（3D 上采样 CNN）把 zₜ₊₁ 还原成体素 oₜ₊₁。</div>
+      <div class="note"><b>⑤ 预测信号</b><br/>Reward / Continue 头同时给出奖励与「是否继续」。</div>
+      <div class="note" style="border-left-color:var(--green)"><b>⑥ 想象训练</b><br/>固定世界模型，在潜空间内 rollout 训 Actor-Critic 学策略。</div>
+    </div>
+    <div class="formula">
+<span class="c">e</span>ₜ = Encoder3D(<span class="c">o</span>ₜ)
+&nbsp;&nbsp;<span class="c">h</span>ₜ, <span class="c">z</span>ₜ = RSSM.observe(<span class="c">e</span>ₜ, <span class="c">a</span>ₜ₋₁)
+&nbsp;&nbsp;<span class="c">h</span>ₜ₊₁, <span class="c">z</span>ₜ₊₁ = RSSM.step(<span class="c">z</span>ₜ, <span class="c">a</span>ₜ)
+&nbsp;&nbsp;<span class="c">ô</span>ₜ₊₁ = Decoder3D(<span class="c">z</span>ₜ₊₁)
+    </div>
+  </div>
+
+  <!-- 5. 3D 编解码器 -->
+  <h2><span class="num">5</span>3D 编解码器结构</h2>
+  <div class="card reveal">
+    <div class="grid2">
+      <div>
+        <h3>Encoder3D（下采样）</h3>
+        <p class="kv">Conv3d 4→32→64→128→256，每层后 <b>MaxPool(2)</b>，
+        全局平均池化 → MLP 头 → <b>embed = 256</b>。</p>
+        <p class="kv">3 次池化把 16³ 压到 2³，再展平，保证与解码器对称。</p>
+      </div>
+      <div>
+        <h3>Decoder3D（上采样）</h3>
+        <p class="kv">z_dim=512 → MLP → <b>256×2³</b> 特征体，
+        3 次 <b>Upsample(trilinear,×2)</b> + Conv3d → 32 → <b>4 通道</b> 输出。</p>
+        <p class="kv">用三线性上采样而非转置卷积，彻底避开尺寸错位 bug。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 损失函数 -->
+  <h2><span class="num">6</span>训练目标：组合损失</h2>
+  <div class="card reveal">
+    <table>
+      <thead><tr><th>损失项</th><th>形式</th><th>作用</th><th>权重</th></tr></thead>
+      <tbody>
+        <tr><td><b>重建 recon</b></td><td>BCE(占据) + MSE(rgb)</td><td>让解码器还原 3D 场景</td><td class="pill b">1.0</td></tr>
+        <tr><td><b>平衡 KL</b></td><td>post/prior 双向 · free-nats</td><td>防止先验/后验坍缩</td><td class="pill b">1.0</td></tr>
+        <tr><td><b>奖励 reward</b></td><td>symlog MSE</td><td>预测即时奖励</td><td class="pill b">1.0</td></tr>
+        <tr><td><b>继续 cont</b></td><td>BCE</td><td>预测 episode 是否结束</td><td class="pill b">1.0</td></tr>
+        <tr><td><b>策略 actor</b></td><td>λ-return + 熵</td><td>潜空间内学行动</td><td class="pill b">1.0</td></tr>
+        <tr><td><b>价值 critic</b></td><td>MSE → λ-return</td><td>拟合长期价值</td><td class="pill b">1.0</td></tr>
+      </tbody>
+    </table>
+    <div class="formula"><span class="c">L</span> = w_recon·recon + w_kl·KL + w_reward·reward + w_cont·cont + w_actor·actor + w_critic·critic</div>
+    <p class="kv">关键超参：<b>free_nats = 1.0</b>（KL 下限，约束信息量）、<b>kl_balance = 0.8</b>（后验侧权重）、
+    折扣 <b>γ = 0.99</b>、<b>λ = 0.95</b>、想象步数 <b>15</b>。</p>
+  </div>
+
+  <!-- 7. 交互演示 -->
+  <h2><span class="num">7</span>交互演示：预测下一刻</h2>
+  <div class="card reveal">
+    <p>下方用俯视投影（occupancy + rgb）示意「当前场景 → 施加动作 → 下一刻场景」的推演。
+    点击播放，看一个物体如何随动作在世界模型里移动（真实模型在 3D 体素里完成同样的事）。</p>
+    <div class="demo-bar">
+      <button class="play" id="playBtn">▶ 播放世界模型推演</button>
+      <span class="kv" id="stepInfo">步：—</span>
+    </div>
+    <div class="vox-pair">
+      <div>
+        <div class="stage-label">t 时刻 · 当前 3D 场景</div>
+        <svg class="grid-svg" id="gridA" viewBox="0 0 320 320"></svg>
+      </div>
+      <div>
+        <div class="arrow">➜</div>
+        <div class="action-badge" id="actBadge">动作 aₜ</div>
+      </div>
+      <div>
+        <div class="stage-label">t+1 时刻 · 预测场景</div>
+        <svg class="grid-svg" id="gridB" viewBox="0 0 320 320"></svg>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#e03131"></i>红方块（可抓取物）</span>
+      <span><i style="background:#1c7ed6"></i>蓝方块（目标位）</span>
+      <span><i style="background:#343a40"></i>智能体（agent）</span>
+    </div>
+  </div>
+
+  <!-- 8. 当前训练进度 -->
+  <h2><span class="num">8</span>当前训练进度（本机 RTX 4060 · 8GB）</h2>
+  <div class="card reveal">
+    <div class="grid3">
+      <div class="note"><b>模型规模</b><br/><span style="font-size:22px;color:var(--primary);font-weight:800">5.23M</span> 参数</div>
+      <div class="note"><b>单步耗时</b><br/><span style="font-size:22px;color:var(--primary);font-weight:800">0.65s</span> / step</div>
+      <div class="note"><b>显存占用</b><br/><span style="font-size:22px;color:var(--primary);font-weight:800">0.13GB</span> / 8GB</div>
+    </div>
+    <table>
+      <thead><tr><th>指标</th><th>step 10</th><th>step 100</th><th>趋势</th></tr></thead>
+      <tbody>
+        <tr><td><b>重建损失 recon</b></td><td>0.097</td><td>0.018</td><td><span class="pill g">↓ 约 5×</span></td></tr>
+        <tr><td><b>KL</b></td><td>1.0</td><td>1.0</td><td><span class="pill a">稳定封顶</span></td></tr>
+        <tr><td><b>梯度范数</b></td><td>7.6</td><td>0.27</td><td><span class="pill g">↓ 收敛</span></td></tr>
+      </tbody>
+    </table>
+    <p class="kv">数据：40 条 episode × 200 步真实 3D 状态 → 16³ 体素 replay（约 524MB）。
+    已确认模型真在「从潜变量重建 3D 场景」，loss 持续下降、无坍缩/爆炸。</p>
+  </div>
+
+  <!-- 9. 双模式预测（v2） -->
+  <h2><span class="num">9</span>双模式预测：加动作 vs 不加动作（v2）</h2>
+  <div class="card reveal">
+    <p>同一 RSSM 支持两种预测模式，仅区别在动作输入分支：</p>
+    <table>
+      <thead><tr><th>模式</th><th>动作输入</th><th>含义</th><th>数据来源</th></tr></thead>
+      <tbody>
+        <tr><td><b>交互预测</b></td><td><code>aₜ</code></td><td>给定动作→预测下一刻（可控模拟器）</td><td>随机探索段</td></tr>
+        <tr><td><b>自主演化预测</b></td><td><code>a=0</code></td><td>不干预→世界自己怎么变（系统本身运作）</td><td>被动段（零动作）</td></tr>
+      </tbody>
+    </table>
+    <h3>v2 为此新增的三件事</h3>
+    <p class="kv">① <b>环境自主动力学</b>：一半 episode 含 2 个弹跳球（orb，恒速+边界反弹）+ 1 个振荡平台（osc，正弦运动），
+    零动作下世界也自身演化；<code>env.js</code> 每步输出 <code>self_motion</code> 标志。</p>
+    <p class="kv">② <b>被动采集段</b>：按 25 步一块、40% 概率整块零动作采集，模型可见"无干预下的世界"。</p>
+    <p class="kv">③ <b>zero-action stability 损失</b>（CoCo 式恒等约束，权重 0.5）：对「零动作 + 无自运动」的相邻步对，
+    约束重建 oₜ₊₁ ≈ oₜ —— 显式保证「不干预 = 恒等」，防模型把变化错误归因于动作。</p>
+    <div class="formula"><span class="c">L</span>_stab = BCE(occ(ôₜ₊₁), occ(oₜ)) + MSE(rgb(ôₜ₊₁), rgb(oₜ))
+&nbsp;&nbsp;<span class="c">仅当</span> aₜ=0 且 self_motion=0</div>
+    <div class="note">「4D 场景输入」无需改架构：训练输入本就是 (B, T=50, 4,16,16,16) 的时空序列，
+    RSSM 递归即时间维融合；升级方向是 (2+1)D 时空编码器，暂缓。</div>
+  </div>
+
+  <footer>
+    CrowL-WM · 世界模型原理展示页 · 端到端 3D 潜空间 RSSM ·
+    数据/路径均相对化，项目可整体迁移运行
+  </footer>
+</div>
+
+<script>
+// ---------- 滚动渐显 ----------
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- 体素俯视投影演示 ----------
+const N = 8;                 // 8x8 网格（投影示意）
+const cell = 320 / N;
+const RED = '#e03131', BLUE = '#1c7ed6', AGENT = '#343a40';
+
+// 场景定义：每帧 = 16x16 占位，这里用 8x8 示意
+// 物体用 [type, x, y] 表示网格坐标；agent 固定或可动
+function makeFrame(red, blue, agent){
+  const g = Array.from({length:N},()=>Array(N).fill(null));
+  g[red[1]][red[0]]   = {c:RED};
+  g[blue[1]][blue[0]] = {c:BLUE};
+  g[agent[1]][agent[0]] = {c:AGENT};
+  return g;
+}
+
+// 一段推演轨迹：agent 从右向左移动去抓红块，再把它移到蓝块位
+const frames = [
+  {a:'moveX -1', red:[5,4], blue:[2,4], agent:[7,4]},
+  {a:'moveX -1', red:[5,4], blue:[2,4], agent:[6,4]},
+  {a:'grab',     red:[5,4], blue:[2,4], agent:[5,4]},
+  {a:'moveX -1', red:[4,4], blue:[2,4], agent:[4,4]},
+  {a:'moveX -1', red:[3,4], blue:[2,4], agent:[3,4]},
+  {a:'release',  red:[2,4], blue:[2,4], agent:[2,4]},
+];
+
+function draw(svgId, frame){
+  const svg = document.getElementById(svgId);
+  let s = '';
+  for(let y=0;y<N;y++){
+    for(let x=0;x<N;x++){
+      const oc = frame[y][x];
+      const fill = oc ? oc.c : '#f2f8fe';
+      const stroke = oc ? oc.c : '#e3eef8';
+      s += `<rect x="${x*cell}" y="${y*cell}" width="${cell-2}" height="${cell-2}" rx="4"
+              fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+    }
+  }
+  svg.innerHTML = s;
+}
+
+let idx = 0, timer = null;
+const playBtn = document.getElementById('playBtn');
+const stepInfo = document.getElementById('stepInfo');
+const actBadge = document.getElementById('actBadge');
+
+function render(i){
+  const f = frames[i];
+  draw('gridA', makeFrame(f.red, f.blue, f.agent));
+  draw('gridB', makeFrame(f.red, f.blue, f.agent)); // 预测=同样场景推进（示意）
+  actBadge.textContent = '动作: ' + f.a;
+  stepInfo.textContent = '步：' + (i+1) + ' / ' + frames.length;
+}
+
+function stop(){ clearInterval(timer); timer=null; playBtn.disabled=false; playBtn.textContent='▶ 重新播放推演'; }
+
+playBtn.addEventListener('click', ()=>{
+  idx = 0; render(idx); playBtn.disabled=true; playBtn.textContent='⏵ 推演中…';
+  timer = setInterval(()=>{
+    idx++;
+    if(idx >= frames.length){ render(frames.length-1); stop(); return; }
+    render(idx);
+  }, 1100);
+});
+
+// 初始静止帧
+render(0);
+</script>
+</body>
+</html>

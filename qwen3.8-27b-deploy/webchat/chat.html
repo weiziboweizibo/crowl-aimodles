@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%234f8cff%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22%3EQ%3C/text%3E%3C/svg%3E">
+<title>Qwen3.8-27B 对话</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161a21; --panel2:#1d222b; --border:#2a303b;
+    --text:#e8ecf1; --muted:#98a2b3; --accent:#4f8cff; --accent2:#22c55e;
+    --user:#1e2a3d; --bot:#181d26; --danger:#ef4444;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--text);font:14px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel);flex:0 0 auto}
+  header .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4f8cff,#22c55e);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+  header h1{font-size:15px;margin:0;font-weight:600}
+  header .sub{color:var(--muted);font-size:12px}
+  header .spacer{flex:1}
+  .status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#6b7280}
+  .dot.on{background:var(--accent2);box-shadow:0 0 8px rgba(34,197,94,.6)}
+  .dot.off{background:var(--danger)}
+  button{font:inherit;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer}
+  button:hover{border-color:#3a4352}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:disabled{opacity:.5;cursor:not-allowed}
+  button.ghost{background:transparent}
+  main{flex:1;display:flex;min-height:0}
+  aside{width:248px;flex:0 0 248px;border-right:1px solid var(--border);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+  aside .top{padding:10px;border-bottom:1px solid var(--border)}
+  aside .top button{width:100%}
+  #convList{flex:1;overflow:auto;padding:8px}
+  .conv{padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;border:1px solid transparent}
+  .conv:hover{background:var(--panel2)}
+  .conv.active{background:var(--panel2);border-color:#334155;color:var(--text)}
+  .conv .del{float:right;opacity:.0}
+  .conv:hover .del{opacity:.7}
+  aside .bottom{padding:10px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+  section.chat{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+  #msgs{flex:1;overflow:auto;padding:20px 12px 8px;scroll-behavior:smooth}
+  .row{max-width:920px;margin:0 auto 14px;display:flex;gap:10px}
+  .row .avatar{width:28px;height:28px;border-radius:8px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+  .row.user .avatar{background:#33507a}
+  .row.bot .avatar{background:linear-gradient(135deg,#4f8cff,#22c55e)}
+  .bubble{background:var(--bot);border:1px solid var(--border);border-radius:12px;padding:10px 14px;min-width:0;overflow-wrap:anywhere}
+  .row.user .bubble{background:var(--user)}
+  .bubble .meta{color:var(--muted);font-size:11px;margin-bottom:6px}
+  .bubble pre{background:#0b0e13;border:1px solid var(--border);border-radius:8px;padding:10px;overflow:auto;font-size:12.5px}
+  .bubble code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  .bubble :not(pre)>code{background:#0b0e13;border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+  .bubble img{max-width:min(420px,100%);border-radius:8px;border:1px solid var(--border);display:block;margin:6px 0}
+  .bubble .reasoning{border-left:3px solid #475569;background:#12161c;border-radius:6px;padding:6px 10px;margin:6px 0 10px;color:#93a1b5;font-size:12.5px;white-space:pre-wrap;max-height:280px;overflow:auto}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:-2px}
+  @keyframes blink{50%{opacity:0}}
+  .composer{flex:0 0 auto;border-top:1px solid var(--border);background:var(--panel);padding:10px 12px 14px}
+  .composer .inner{max-width:920px;margin:0 auto}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted);align-items:center}
+  .chips label{display:flex;align-items:center;gap:5px;cursor:pointer}
+  .chips input[type=checkbox]{accent-color:var(--accent)}
+  .chips select,.chips input[type=number]{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:12px}
+  .inputwrap{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--border);border-radius:12px;background:var(--panel2);padding:8px}
+  textarea{flex:1;resize:none;background:transparent;color:var(--text);border:0;outline:0;font:inherit;max-height:180px;min-height:24px;line-height:1.6}
+  .inputwrap .send{display:flex;gap:6px}
+  #preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  #preview .item{position:relative}
+  #preview img{height:64px;border-radius:6px;border:1px solid var(--border)}
+  #preview .x{position:absolute;top:-6px;right:-6px;background:var(--danger);color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-size:12px;cursor:pointer}
+  .hint{color:var(--muted);font-size:11px;margin-top:6px;text-align:center}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#7f1d1d;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;display:none;z-index:9}
+  @media (max-width:900px){aside{display:none} .row{max-width:100%}}
+  .bubble .p{margin:0 0 6px}
+  .bubble .sp{height:6px}
+  .bubble h3,.bubble h4,.bubble h5{margin:10px 0 6px;font-size:14px;color:#dbe4f0}
+  .bubble blockquote{border-left:3px solid #3b4a63;margin:6px 0;padding:2px 10px;color:var(--muted)}
+  .bubble hr{border:0;border-top:1px solid var(--border);margin:10px 0}
+  .bubble .li{margin:2px 0 2px 4px}
+  .bubble .table-wrap{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:8px;background:#12161d}
+  .bubble table.md-table{border-collapse:collapse;width:100%;font-size:13px}
+  .bubble .md-table th,.bubble .md-table td{border-bottom:1px solid var(--border);padding:7px 10px;vertical-align:top;line-height:1.5}
+  .bubble .md-table th{background:#1b2130;color:#cbd5e1;font-weight:600;white-space:nowrap}
+  .bubble .md-table tr:nth-child(even) td{background:#141922}
+  .bubble .md-table tr:last-child td{border-bottom:0}
+  .bubble .md-table td:first-child{color:var(--muted)}
+  .bubble pre .code-lang{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Q3.8</div>
+  <div>
+    <h1>Qwen3.8-27B 对话 <span class="sub" id="modelName">qwen3.8-27b-fp8</span></h1>
+    <div class="sub" id="subtitle">FP8 · MTP 投机解码 · 256K 上下文 · 支持图片输入</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">连接中…</span></div>
+</header>
+
+<main>
+  <aside>
+    <div class="top"><button class="primary" id="newChat">＋ 新对话</button></div>
+    <div id="convList"></div>
+    <div class="bottom">对话保存在本浏览器 localStorage；API 由本机代理转发到 vLLM。</div>
+  </aside>
+
+  <section class="chat">
+    <div id="msgs"></div>
+    <div class="composer">
+      <div class="inner">
+        <div class="chips">
+          <label><input type="checkbox" id="think" checked> 思考模式</label>
+          <label>温度 <input type="number" id="temp" value="0.7" min="0" max="2" step="0.1" style="width:56px"></label>
+          <label>最大 token <input type="number" id="maxTok" value="1024" min="16" max="32768" step="16" style="width:80px"></label>
+          <label>图片 <input type="file" id="file" accept="image/*" multiple style="display:none"><button class="ghost" id="pickImg" style="padding:2px 8px">🖼 选择</button></label>
+          <span id="usage" style="margin-left:auto"></span>
+        </div>
+        <div class="inputwrap">
+          <textarea id="input" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行；可粘贴图片…"></textarea>
+          <div class="send">
+            <button id="stop" style="display:none">停止</button>
+            <button class="primary" id="send">发送</button>
+          </div>
+        </div>
+        <div id="preview"></div>
+        <div class="hint">模型输出由服务器上的 vLLM 实时流式返回 · 长上下文首次响应较慢（256K 需 65–120 s） · 单条消息最多 4 张图片</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '/v1/chat/completions';
+const MODELS = '/v1/models';
+const LS_KEY = 'qwen38_chats_v1';
+const LS_SET = 'qwen38_settings_v1';
+let convs = [], activeId = null, abortCtrl = null, inflight = false, pendingImages = [];
+const MM_LIMIT = 4;  // 单请求最多图片数（与 vLLM --limit-mm-per-prompt 保持一致）
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function splitThink(text){
+  const t = text || "";
+  const marks = ["</think>", "<｜end▁of▁thinking｜>"];
+  let best = -1, mlen = 0;
+  for (const m of marks) { const i = t.lastIndexOf(m); if (i > best) { best = i; mlen = m.length; } }
+  if (best < 0) return {reasoning: "", content: t.replace(/^\s*<think>\s*/, "")};
+  let reasoning = t.slice(0, best).replace(/^[\s\S]*?<think>\s*/, "").trim();
+  const content = t.slice(best + mlen).replace(/^\s+/, "");
+  return {reasoning, content};
+}
+function mdInline(s){
+  let h = esc(s);
+  h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  h = h.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+  h = h.replace(/~~([^~]+)~~/g, '<s>$1</s>');
+  h = h.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return h;
+}
+function md(s){
+  const src = s || '';
+  const codes = [];
+  let t = src.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (m, lang, code) => {
+    codes.push({lang: lang || '', code: code.replace(/\n$/, '')});
+    return '\u0000CODE' + (codes.length - 1) + '\u0000';
+  });
+  const lines = t.split('\n');
+  const out = [];
+  const isSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+  const cells = l => {
+    let x = l.trim();
+    if (x.startsWith('|')) x = x.slice(1);
+    if (x.endsWith('|')) x = x.slice(0, -1);
+    return x.split('|').map(c => c.trim());
+  };
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const cm = line.trim().match(/^\u0000CODE(\d+)\u0000$/);
+    if (cm) {
+      const b = codes[+cm[1]];
+      out.push('<pre><code>' + (b.lang ? '<span class="code-lang">' + esc(b.lang) + '</span>' : '') + esc(b.code) + '</code></pre>');
+      i++; continue;
+    }
+    if (line.includes('|') && i + 1 < lines.length && isSep(lines[i + 1])) {
+      const head = cells(line);
+      const seps = cells(lines[i + 1]);
+      const align = seps.map(x => {
+        const l = x.startsWith(':'), r = x.endsWith(':');
+        return l && r ? 'center' : r ? 'right' : l ? 'left' : '';
+      });
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim() !== '' && lines[i].includes('|')) { rows.push(cells(lines[i])); i++; }
+      let h = '<div class="table-wrap"><table class="md-table"><thead><tr>';
+      head.forEach((c, j) => { h += '<th' + (align[j] ? ' style="text-align:' + align[j] + '"' : '') + '>' + mdInline(c) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      rows.forEach(r => {
+        h += '<tr>';
+        for (let j = 0; j < head.length; j++) h += '<td' + (align[j] ? ' style="text-align:' + align[j] + '"' : '') + '>' + mdInline(r[j] || '') + '</td>';
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+      out.push(h); continue;
+    }
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.+)$/))) {
+      const lv = Math.min(m[1].length + 2, 6);
+      out.push('<h' + lv + '>' + mdInline(m[2]) + '</h' + lv + '>'); i++; continue;
+    }
+    if (/^\s*([-*_])\s*\1\s*\1[\s\S]*$/.test(line)) { out.push('<hr>'); i++; continue; }
+    if ((m = line.match(/^>\s?(.*)$/))) { out.push('<blockquote>' + mdInline(m[1]) + '</blockquote>'); i++; continue; }
+    if ((m = line.match(/^\s*[-*+]\s+(.+)$/))) { out.push('<div class="li">• ' + mdInline(m[1]) + '</div>'); i++; continue; }
+    if ((m = line.match(/^\s*(\d+)[.)]\s+(.+)$/))) { out.push('<div class="li">' + m[1] + '. ' + mdInline(m[2]) + '</div>'); i++; continue; }
+    if (line.trim() === '') { out.push('<div class="sp"></div>'); i++; continue; }
+    const buf = [line];
+    i++;
+    while (i < lines.length && lines[i].trim() !== '' &&
+           !/^(#{1,6})\s|^\s*[-*+]\s|^\s*\d+[.)]\s|^>/.test(lines[i]) &&
+           !(lines[i].includes('|') && i + 1 < lines.length && isSep(lines[i + 1]))) {
+      buf.push(lines[i]); i++;
+    }
+    out.push('<div class="p">' + mdInline(buf.join('\n')).replace(/\n/g, '<br>') + '</div>');
+  }
+  return out.join('');
+}
+
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(convs)); }
+function load(){
+  try{ convs = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); }catch(e){ convs = []; }
+  if(!Array.isArray(convs)) convs = [];
+  try{ const s = JSON.parse(localStorage.getItem(LS_SET) || '{}');
+    if(s.think !== undefined) $('#think').checked = s.think;
+    if(s.temp !== undefined) $('#temp').value = s.temp;
+    if(s.maxTok !== undefined) $('#maxTok').value = s.maxTok;
+  }catch(e){}
+}
+function persistSettings(){
+  localStorage.setItem(LS_SET, JSON.stringify({think:$('#think').checked, temp:$('#temp').value, maxTok:$('#maxTok').value}));
+}
+
+function newConv(){
+  const c = {id: 'c' + Date.now(), title: '新对话', messages: [], created: Date.now()};
+  convs.unshift(c); activeId = c.id; save(); renderList(); renderMsgs(); $('#input').focus();
+}
+function current(){ return convs.find(c => c.id === activeId); }
+function renderList(){
+  const box = $('#convList'); box.innerHTML = '';
+  convs.forEach(c => {
+    const d = el('div', 'conv' + (c.id === activeId ? ' active' : ''));
+    d.innerHTML = '<span class="del">✕</span>' + esc(c.title || '新对话');
+    d.onclick = (e) => {
+      if(e.target.classList.contains('del')){ convs = convs.filter(x => x.id !== c.id); if(activeId === c.id) activeId = convs[0]?.id || null; save(); renderList(); renderMsgs(); return; }
+      activeId = c.id; renderList(); renderMsgs();
+    };
+    box.appendChild(d);
+  });
+}
+function renderMsgs(){
+  const box = $('#msgs'); box.innerHTML = '';
+  const c = current(); if(!c){ box.appendChild(el('div','hint','点击左上角「新对话」开始。')); return; }
+  c.messages.forEach(m => box.appendChild(msgRow(m)));
+  scrollBottom();
+}
+function msgRow(m){
+  const row = el('div', 'row ' + (m.role === 'user' ? 'user' : 'bot'));
+  row.appendChild(el('div', 'avatar', m.role === 'user' ? '你' : 'AI'));
+  const b = el('div', 'bubble');
+  const sp = m.role === 'assistant' ? splitThink((m.reasoning ? ('<think>' + m.reasoning + '<｜end▁of▁thinking｜>') : '') + (m.content || '')) : {reasoning: '', content: m.content || ''};
+  if(sp.reasoning) b.appendChild(el('div', 'reasoning', esc(sp.reasoning)));
+  const body = el('div');
+  body.innerHTML = m.role === 'assistant' ? md(sp.content) : esc(m.content || '').replace(/\n/g, '<br>');
+  (m.images || []).forEach(src => { const img = el('img'); img.src = src; body.insertBefore(img, body.firstChild); });
+  b.appendChild(body);
+  if(m.role === 'assistant' && m.pending) b.appendChild(el('span','cursor'));
+  if(m.role === 'assistant' && m.usage) b.appendChild(el('div','meta', 'tokens: ' + m.usage.prompt_tokens + ' in / ' + m.usage.completion_tokens + ' out'));
+  row.appendChild(b);
+  return row;
+}
+function scrollBottom(){ const m = $('#msgs'); m.scrollTop = m.scrollHeight; }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 4000); }
+
+async function checkHealth(){
+  try{
+    const r = await fetch(MODELS, {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const id = d.data?.[0]?.id; if(id) $('#modelName').textContent = id;
+    $('#dot').className = 'dot on'; $('#statusText').textContent = '已连接';
+  }catch(e){ $('#dot').className = 'dot off'; $('#statusText').textContent = '连接失败'; }
+}
+
+function addFiles(files){
+  [...files].forEach(f => {
+    if(!f.type.startsWith('image/')) return;
+    if(pendingImages.length >= MM_LIMIT){ toast('单条消息最多 ' + MM_LIMIT + ' 张图片'); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      if(pendingImages.includes(rd.result)) return;              // 同一图片去重
+      if(pendingImages.length >= MM_LIMIT){ toast('单条消息最多 ' + MM_LIMIT + ' 张图片'); return; }
+      pendingImages.push(rd.result); renderPreview();
+    };
+    rd.readAsDataURL(f);
+  });
+}
+function renderPreview(){
+  const box = $('#preview'); box.innerHTML = '';
+  pendingImages.forEach((src, i) => {
+    const it = el('div', 'item');
+    const img = el('img'); img.src = src;
+    const x = el('div', 'x', '✕'); x.onclick = () => { pendingImages.splice(i, 1); renderPreview(); };
+    it.appendChild(img); it.appendChild(x); box.appendChild(it);
+  });
+}
+
+async function send(){
+  const c = current(); if(!c) newConv();
+  const conv = current();
+  const ta = $('#input'); const text = ta.value.trim();
+  if(!text && pendingImages.length === 0) return;
+  if(inflight) return;
+
+  const userMsg = {role:'user', content:text, images: pendingImages.slice()};
+  conv.messages.push(userMsg);
+  if(conv.messages.filter(m => m.role === 'user').length === 1) conv.title = (text || '[图片]').slice(0, 24);
+  const botMsg = {role:'assistant', content:'', reasoning:'', pending:true};
+  conv.messages.push(botMsg);
+  ta.value = ''; ta.style.height = 'auto'; pendingImages = []; renderPreview();
+  save(); renderList(); renderMsgs();
+
+  // 构造请求：按「最新优先」分配图片预算，历史里超出的图片用占位文本，避免超过服务端单请求上限
+  const msgs = conv.messages.slice(0, -1);
+  let budget = MM_LIMIT;
+  const imgKeep = new Array(msgs.length).fill(0);
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const n = (msgs[i].images || []).length;
+    const take = Math.min(n, budget);
+    imgKeep[i] = take; budget -= take;
+  }
+  const hist = msgs.map((m, i) => {
+    if(m.role === 'user'){
+      const parts = [];
+      const imgs = m.images || [];
+      imgs.slice(imgs.length - imgKeep[i]).forEach(src => parts.push({type:'image_url', image_url:{url:src}}));
+      let txt = m.content || '';
+      const dropped = imgs.length - imgKeep[i];
+      if(dropped > 0) txt = (txt ? txt + '\n' : '') + '（此前 ' + dropped + ' 张图片超出单请求上限，已省略）';
+      if(txt) parts.push({type:'text', text: txt});
+      return {role:'user', content: parts.length ? parts : ''};
+    }
+    return {role:'assistant', content:m.content || ''};
+  });
+  const payload = {
+    model: $('#modelName').textContent.trim(),
+    messages: hist,
+    max_tokens: parseInt($('#maxTok').value) || 1024,
+    temperature: parseFloat($('#temp').value) || 0,
+    stream: true,
+    stream_options: {include_usage: true},
+    chat_template_kwargs: {enable_thinking: $('#think').checked, preserve_thinking: true},
+  };
+
+  inflight = true; $('#send').disabled = true; $('#stop').style.display = 'inline-block';
+  abortCtrl = new AbortController();
+  const t0 = performance.now(); let ttft = null; let usage = null;
+  try{
+    const resp = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: abortCtrl.signal});
+    if(!resp.ok) throw new Error('HTTP ' + resp.status + ': ' + (await resp.text()).slice(0, 300));
+    const reader = resp.body.getReader(); const dec = new TextDecoder(); let buf = '';
+    while(true){
+      const {done, value} = await reader.read(); if(done) break;
+      buf += dec.decode(value, {stream:true});
+      let idx;
+      while((idx = buf.indexOf('\n')) >= 0){
+        const line = buf.slice(0, idx).trim(); buf = buf.slice(idx + 1);
+        if(!line.startsWith('data:')) continue;
+        const data = line.slice(5).trim(); if(data === '[DONE]') continue;
+        let obj; try{ obj = JSON.parse(data); }catch(e){ continue; }
+        if(obj.usage) usage = obj.usage;
+        const ch = obj.choices?.[0];
+        if(ch){
+          const d = ch.delta || {};
+          if(d.reasoning_content){ botMsg.reasoning += d.reasoning_content; }
+          if(d.content){
+            if(ttft === null) ttft = (performance.now() - t0) / 1000;
+            botMsg.content += d.content;
+          }
+          renderStream(botMsg);
+        }
+      }
+    }
+    botMsg.pending = false; botMsg.usage = usage; save(); renderMsgs();
+    const dt = (performance.now() - t0) / 1000;
+    if(usage){
+      const out = usage.completion_tokens || 0;
+      $('#usage').textContent = `TTFT ${ttft ? ttft.toFixed(2) : '-'}s · ${out} tok / ${dt.toFixed(2)}s · ${out && dt > (ttft||0) ? (out / (dt - (ttft||0))).toFixed(1) : '-'} tok/s`;
+    }
+  }catch(e){
+    botMsg.pending = false;
+    if(e.name === 'AbortError'){ botMsg.content += '\n\n[已停止]'; }
+    else {
+      let hint = '';
+      if(/image/i.test(e.message) && /400/.test(e.message)) hint = '\n\n提示：本请求携带的图片数超过了服务端上限（当前 ' + MM_LIMIT + ' 张/请求）。对话历史里的旧图片会自动省略，可开新对话重试。';
+      botMsg.content += '\n\n[请求失败] ' + e.message + hint;
+      toast('请求失败：' + e.message.slice(0, 120));
+    }
+    save(); renderMsgs();
+  }finally{
+    inflight = false; $('#send').disabled = false; $('#stop').style.display = 'none'; abortCtrl = null;
+  }
+}
+function renderStream(botMsg){
+  const rows = $('#msgs').querySelectorAll('.row.bot');
+  const last = rows[rows.length - 1]; if(!last) { renderMsgs(); return; }
+  let bubble = last.querySelector('.bubble');
+  bubble.innerHTML = '';
+  const sp = splitThink((botMsg.reasoning ? ('<think>' + botMsg.reasoning + '<｜end▁of▁thinking｜>') : '') + (botMsg.content || ''));
+  if(sp.reasoning) bubble.appendChild(el('div','reasoning', esc(sp.reasoning)));
+  const body = el('div'); body.innerHTML = md(sp.content);
+  bubble.appendChild(body);
+  bubble.appendChild(el('span','cursor'));
+  scrollBottom();
+}
+
+$('#send').onclick = send;
+$('#stop').onclick = () => { if(abortCtrl) abortCtrl.abort(); };
+$('#newChat').onclick = newConv;
+$('#think').onchange = persistSettings;
+$('#temp').onchange = persistSettings;
+$('#maxTok').onchange = persistSettings;
+$('#pickImg').onclick = () => $('#file').click();
+$('#file').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
+$('#input').addEventListener('keydown', (e) => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
+$('#input').addEventListener('input', (e) => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 180) + 'px'; });
+$('#input').addEventListener('paste', (e) => { const items = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith('image/')); if(items.length){ e.preventDefault(); addFiles(items.map(i => i.getAsFile()).filter(Boolean)); } });
+
+load(); renderList();
+if(convs.length){ activeId = convs[0].id; renderMsgs(); } else { renderMsgs(); }
+checkHealth(); setInterval(checkHealth, 30000);
+$('#input').focus();
+</script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,3 @@
+torch>=2.2
+numpy>=1.24
+# The Three.js data collector is Node.js; see env/threejs_env/package.json

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CF 主干模型推理台</title>
+<style>
+  :root{
+    --primary:#3B82F6;
+    --primary-2:#60A5FA;
+    --primary-deep:#2563EB;
+    --accent:#D4EAFE;
+    --text:#1F2937;
+    --text-2:#6B7280;
+    --muted:#9CA3AF;
+    --line:#E5EDF7;
+    --card:rgba(255,255,255,.74);
+    --shadow:0 8px 28px rgba(59,130,246,.10), 0 2px 8px rgba(15,23,42,.04);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:#F7FAFE;
+    min-height:100vh;
+    padding:20px 22px 56px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* 背景光晕 */
+  body::before,body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;pointer-events:none;
+  }
+  body::before{width:520px;height:520px;background:radial-gradient(circle,#D4EAFE,transparent 70%);top:-180px;left:-120px}
+  body::after{width:460px;height:460px;background:radial-gradient(circle,#E0F0FF,transparent 70%);bottom:-200px;right:-140px}
+
+  .wrap{max-width:1080px;margin:0 auto}
+  /* 顶栏 */
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;
+    box-shadow:0 6px 16px rgba(59,130,246,.32);
+  }
+  .title{font-size:19px;font-weight:650;letter-spacing:.2px}
+  .subtitle{font-size:12px;color:var(--text-2);margin-top:2px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .chip{
+    font-size:11.5px;color:var(--primary-deep);background:var(--accent);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:500;
+  }
+  .chip.gray{background:#F1F5F9;color:var(--text-2)}
+
+  /* 卡片 */
+  .card{
+    background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(59,130,246,.13);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px;
+  }
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .card-head h2{font-size:14px;font-weight:600}
+  .card-head .hint{font-size:11.5px;color:var(--muted);margin-left:auto}
+
+  /* Tab */
+  .tabs{display:flex;gap:6px;background:#EDF3FB;padding:4px;border-radius:12px;width:fit-content;margin-bottom:16px}
+  .tab{
+    font-size:13px;padding:7px 18px;border-radius:9px;cursor:pointer;border:none;
+    background:transparent;color:var(--text-2);font-weight:500;transition:.18s;
+  }
+  .tab:hover{color:var(--primary-deep)}
+  .tab.on{background:#fff;color:var(--primary-deep);box-shadow:0 2px 8px rgba(59,130,246,.16);font-weight:600}
+
+  /* 表单 */
+  label.fld{display:block;font-size:12px;color:var(--text-2);margin-bottom:6px;font-weight:500}
+  textarea,input[type=number],input[type=text]{
+    width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;
+    padding:11px 13px;font-size:13.5px;color:var(--text);font-family:inherit;
+    outline:none;transition:.18s;line-height:1.6;
+  }
+  textarea{resize:vertical;min-height:78px}
+  textarea:focus,input:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
+  .row{display:flex;gap:12px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}
+  .row>*{flex:none}
+  .row .grow{flex:1;min-width:180px}
+
+  /* 滑块 */
+  .slider{display:flex;align-items:center;gap:10px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--primary) 0%,var(--primary) 50%,#E2ECF8 50%);
+    flex:1;outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--primary);cursor:pointer;
+    box-shadow:0 2px 6px rgba(59,130,246,.3);transition:.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+  .valbox{
+    min-width:46px;text-align:center;font-size:12.5px;font-weight:600;color:var(--primary-deep);
+    background:var(--accent);border-radius:8px;padding:3px 0;font-variant-numeric:tabular-nums;
+  }
+
+  /* 按钮 */
+  button.btn{
+    position:relative;overflow:hidden;border:none;cursor:pointer;
+    padding:11px 26px;border-radius:11px;font-size:13.5px;font-weight:600;font-family:inherit;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
+    box-shadow:0 6px 16px rgba(59,130,246,.28);transition:transform .15s,box-shadow .15s;
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(59,130,246,.36)}
+  button.btn:active{transform:translateY(0)}
+  button.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+  /* 扫光 */
+  button.btn::after{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-18deg);
+  }
+  button.btn:hover::after{animation:sweep .7s ease}
+  @keyframes sweep{to{left:130%}}
+  button.ghost{
+    background:#fff;color:var(--primary-deep);border:1px solid var(--line);
+    box-shadow:none;padding:10px 18px;font-size:13px;border-radius:11px;cursor:pointer;
+    font-weight:500;font-family:inherit;transition:.18s;
+  }
+  button.ghost:hover{border-color:var(--primary-2);background:#F7FBFF}
+
+  /* 输出区 */
+  .out{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:16px;min-height:170px;max-height:440px;overflow-y:auto;
+    font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+  }
+  .out .ph{color:var(--muted);font-size:13px}
+  .cursor{display:inline-block;width:7px;height:15px;background:var(--primary);
+    border-radius:1.5px;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .stats{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--text-2);margin-top:10px}
+  .stats b{color:var(--primary-deep);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* PPL 结果 */
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
+  .res .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .res .box .k{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+  .res .box .v{font-size:21px;font-weight:650;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+  .errbox{
+    margin-top:14px;background:#FEF2F2;border:1px solid #FECACA;border-left:3px solid #EF4444;
+    color:#B91C1C;border-radius:11px;padding:11px 14px;font-size:12.5px;line-height:1.65;
+  }
+
+  /* 状态条 */
+  .status{
+    position:fixed;left:0;right:0;bottom:0;height:34px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);display:flex;align-items:center;
+    gap:18px;padding:0 22px;font-size:11.5px;color:var(--text-2);z-index:20;
+  }
+  .status .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;flex:none;
+    box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .status .sep{margin-left:auto;color:var(--muted)}
+
+  /* Toast */
+  .toast{
+    position:fixed;top:20px;left:50%;transform:translate(-50%,-14px);
+    background:#fff;border:1px solid var(--line);border-left:3px solid var(--primary);
+    border-radius:11px;box-shadow:0 10px 30px rgba(15,23,42,.13);
+    padding:12px 18px;font-size:13px;color:var(--text);opacity:0;pointer-events:none;
+    transition:.24s;z-index:99;max-width:70vw;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{border-left-color:#EF4444}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">CF</div>
+    <div>
+      <div class="title">CF 主干模型推理台</div>
+      <div class="subtitle">CrowL-Fusion 0.38B · 文本续写 / 困惑度评测</div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="gen">文本续写</button>
+    <button class="tab" data-tab="ppl">PPL 评测</button>
+  </div>
+
+  <!-- ===== 续写 ===== -->
+  <div id="pane-gen">
+    <div class="card">
+      <div class="card-head">
+        <h2>输入提示</h2>
+        <span class="hint">提示词越具体，续写越贴合；留空将由模型自由开场</span>
+      </div>
+      <textarea id="prompt" placeholder="例如：In this chapter, we will explore…">In this chapter</textarea>
+
+      <div class="grid">
+        <div>
+          <label class="fld">生成长度 (tokens)</label>
+          <input type="number" id="maxNew" value="120" min="1" max="2000" step="10">
+        </div>
+        <div>
+          <label class="fld">Top-K</label>
+          <input type="number" id="topk" value="50" min="0" max="196386" step="5">
+        </div>
+        <div>
+          <label class="fld">随机种子（-1 为随机）</label>
+          <input type="number" id="seed" value="-1" min="-1" step="1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="grow">
+          <label class="fld">温度 temp　（低=保守稳定，高=发散有创意）</label>
+          <div class="slider">
+            <input type="range" id="temp" min="0.1" max="2" step="0.05" value="0.9">
+            <span class="valbox" id="tempVal">0.90</span>
+          </div>
+        </div>
+        <button class="btn" id="btnGen">开始生成</button>
+        <button class="ghost" id="btnStop">停止</button>
+        <button class="ghost" id="btnClear">清空</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>生成结果</h2>
+        <span class="hint" id="genHint">等待开始</span>
+      </div>
+      <div class="out" id="out"><span class="ph">生成结果将显示在这里…</span></div>
+      <div class="stats">
+        <span>已生成 <b id="sTok">0</b> tokens</span>
+        <span>用时 <b id="sSec">0.00</b> s</span>
+        <span>速度 <b id="sTps">0.0</b> tok/s</span>
+        <span>字符数 <b id="sChr">0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PPL ===== -->
+  <div id="pane-ppl" class="hide">
+    <div class="card">
+      <div class="card-head">
+        <h2>评测文本</h2>
+        <span class="hint">loss / ppl 越低说明模型对该文本越「熟悉」。随机基线 loss≈12.19；文本至少需约 65 个 token</span>
+      </div>
+      <textarea id="pplText" style="min-height:170px" placeholder="粘贴要评测的文本，或点击下方按钮上传 .txt / .md 文件…"></textarea>
+      <div class="row">
+        <div>
+          <label class="fld">分段长度 seq（文本不足时自动缩短）</label>
+          <input type="number" id="pplSeq" value="1024" min="64" max="8192" step="64">
+        </div>
+        <button class="btn" id="btnPpl">开始评测</button>
+        <button class="ghost" id="btnFile">上传文件</button>
+        <button class="ghost" id="btnPplClear">清空</button>
+        <input type="file" id="file" accept=".txt,.md,.csv,.json,.py,.log" class="hide">
+      </div>
+      <div class="errbox hide" id="pplErr"></div>
+      <div class="res hide" id="pplRes">
+        <div class="box"><div class="k">Loss</div><div class="v" id="rLoss">-</div></div>
+        <div class="box"><div class="k">PPL</div><div class="v" id="rPpl">-</div></div>
+        <div class="box"><div class="k">Tokens</div><div class="v" id="rTok">-</div></div>
+        <div class="box"><div class="k">分段 seq</div><div class="v" id="rSeq">-</div></div>
+        <div class="box"><div class="k">耗时 (s)</div><div class="v" id="rSec">-</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="status">
+  <span class="dot" id="stDot"></span>
+  <span id="stText">连接中…</span>
+  <span class="sep" id="stRight"></span>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 点击音效（WebAudio 合成，无需音频文件） ================= */
+const Sfx=(()=>{
+  let ctx=null;
+  const ensure=()=>{
+    if(!ctx){ try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;} }
+    if(ctx.state==='suspended') ctx.resume();
+    return ctx;
+  };
+  let last=0;
+  return {click(){
+    const now=performance.now(); if(now-last<60) return; last=now;
+    const c=ensure(); if(!c) return;
+    const t=c.currentTime;
+    const o=c.createOscillator(), g=c.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(920,t);
+    o.frequency.exponentialRampToValueAtTime(560,t+0.05);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.075,t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.075);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.09);
+  }};
+})();
+document.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.tab')) Sfx.click(); },true);
+
+/* ================= 小工具 ================= */
+const $=id=>document.getElementById(id);
+const nf=(n,d=0)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+let toastTimer=null;
+function toast(msg,isErr){
+  const t=$('toast');
+  t.textContent=msg; t.classList.toggle('err',!!isErr); t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),3600);
+}
+
+/* ================= Tab 切换 ================= */
+document.querySelectorAll('.tab').forEach(tb=>{
+  tb.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===tb));
+    const k=tb.dataset.tab;
+    $('pane-gen').classList.toggle('hide',k!=='gen');
+    $('pane-ppl').classList.toggle('hide',k!=='ppl');
+  });
+});
+
+/* ================= 温度滑块 ================= */
+const tempEl=$('temp');
+function paintTemp(){
+  const v=parseFloat(tempEl.value);
+  $('tempVal').textContent=v.toFixed(2);
+  const pct=(v-0.1)/(2-0.1)*100;
+  tempEl.style.background=`linear-gradient(90deg,var(--primary) ${pct}%,#E2ECF8 ${pct}%)`;
+}
+tempEl.addEventListener('input',paintTemp); paintTemp();
+
+/* ================= 状态面板 ================= */
+async function refreshStatus(){
+  try{
+    const r=await fetch('/api/status'); const s=await r.json();
+    $('chips').innerHTML=[
+      `设备 ${s.device}${s.gpu?' · '+s.gpu.split(' ').slice(-1)[0]:''}`,
+      `参数 ${s.params_m}M`,
+      `等效深度 ${s.equiv_depth}`,
+      `词表 ${nf(s.vocab)}`,
+      s.tokens_done?`已训练 ${(s.tokens_done/1e9).toFixed(2)}B tokens`:''
+    ].filter(Boolean).map((x,i)=>`<span class="chip${i>2?' gray':''}">${x}</span>`).join('');
+    const parts=['模型就绪'];
+    if(s.ram_mb!=null) parts.push(`内存 ${(s.ram_mb/1024).toFixed(2)} GB`);
+    if(s.vram_used_mb!=null) parts.push(`显存 ${(s.vram_used_mb/1024).toFixed(2)} / ${((s.vram_reserved_mb||0)/1024).toFixed(2)} GB`);
+    $('stText').textContent=parts.join('　·　');
+    $('stRight').textContent=`${s.ckpt}　·　step ${s.step??'-'}`;
+    $('stDot').style.background='#22C55E';
+  }catch(e){
+    $('stDot').style.background='#EF4444';
+    $('stText').textContent='服务未连接';
+  }
+}
+refreshStatus(); setInterval(refreshStatus,4000);
+
+/* ================= 生成（后台任务 + 轮询） =================
+   不用 fetch 流式 reader：Chrome 会在响应完整收完后仍把该请求记为
+   net::ERR_ABORTED。改为 POST 建任务 + GET 轮询，250ms 刷新一次。 */
+let genJob=null, genTimer=null;
+
+function renderOut(text){
+  const out=$('out');
+  out.innerHTML='';
+  out.appendChild(document.createTextNode(text));
+  const c=document.createElement('span'); c.className='cursor'; out.appendChild(c);
+  out.scrollTop=out.scrollHeight;
+  $('sChr').textContent=text.length;
+}
+
+function finishGen(hint){
+  if(genTimer){ clearInterval(genTimer); genTimer=null; }
+  genJob=null; $('btnGen').disabled=false;
+  $('genHint').textContent=hint;
+  const c=document.querySelector('#out .cursor'); if(c) c.remove();
+  refreshStatus();
+}
+
+async function pollJob(){
+  if(!genJob) return;
+  const id=genJob;
+  try{
+    const r=await fetch('/api/job?id='+encodeURIComponent(id));
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+    if(genJob!==id) return;                 // 期间已切任务/已收尾
+    if(typeof j.text==='string') renderOut(j.text);
+    $('sTok').textContent=j.n||0;
+    $('sSec').textContent=(j.elapsed||0).toFixed(2);
+    $('sTps').textContent=(j.tok_s||0).toFixed(1);
+    if(j.status==='done') finishGen(`完成 · ${j.n} tokens`);
+    else if(j.status==='stopped') finishGen('已停止');
+    else if(j.status==='error'){ finishGen('出错'); toast('生成失败：'+(j.error||'未知错误'),true); }
+  }catch(e){
+    if(genJob!==id) return;
+    finishGen('出错'); toast('查询任务失败：'+e.message,true);
+  }
+}
+
+$('btnGen').addEventListener('click',async()=>{
+  if(genJob){ toast('正在生成中，请先停止',true); return; }
+  const body={
+    prompt:$('prompt').value,
+    max_new:parseInt($('maxNew').value||'120',10),
+    temp:parseFloat(tempEl.value),
+    topk:parseInt($('topk').value||'50',10),
+    seed:parseInt($('seed').value||'-1',10)
+  };
+  const out=$('out'); out.innerHTML='<span class="ph">正在启动…</span>';
+  $('btnGen').disabled=true; $('genHint').textContent='生成中…';
+  $('sTok').textContent='0'; $('sSec').textContent='0.00';
+  $('sTps').textContent='0.0'; $('sChr').textContent='0';
+  try{
+    const r=await fetch('/api/generate',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+    });
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+    genJob=j.job;
+    renderOut('');
+    genTimer=setInterval(pollJob,250); pollJob();
+  }catch(e){
+    genJob=null; $('btnGen').disabled=false;
+    $('genHint').textContent='出错'; toast('生成失败：'+e.message,true);
+  }
+});
+
+$('btnStop').addEventListener('click',async()=>{
+  if(!genJob){ toast('当前没有进行中的任务'); return; }
+  try{ await fetch('/api/job_cancel?id='+encodeURIComponent(genJob)); toast('已请求停止'); }
+  catch(e){ toast('停止失败：'+e.message,true); }
+});
+$('btnClear').addEventListener('click',()=>{
+  $('out').innerHTML='<span class="ph">生成结果将显示在这里…</span>';
+  $('sTok').textContent='0';$('sSec').textContent='0.00';$('sTps').textContent='0.0';$('sChr').textContent='0';
+  $('genHint').textContent='等待开始';
+});
+
+/* ================= PPL ================= */
+$('btnPpl').addEventListener('click',async()=>{
+  const text=$('pplText').value;
+  $('pplErr').classList.add('hide');
+  if(!text.trim()){ toast('请先输入要评测的文本',true); return; }
+  $('btnPpl').disabled=true; $('btnPpl').textContent='评测中…';
+  try{
+    const r=await fetch('/api/ppl',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text,seq:parseInt($('pplSeq').value||'1024',10)})
+    });
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||('HTTP '+r.status));
+    $('pplRes').classList.remove('hide');
+    $('rLoss').textContent=d.loss.toFixed(4);
+    $('rPpl').textContent=d.ppl.toFixed(3);
+    $('rTok').textContent=nf(d.tokens);
+    $('rSeq').textContent=d.seq_used||'-';
+    $('rSec').textContent=d.secs.toFixed(2);
+  }catch(e){
+    $('pplRes').classList.add('hide');
+    $('pplErr').textContent='评测失败：'+e.message;
+    $('pplErr').classList.remove('hide');
+    toast('评测失败：'+e.message,true);
+  }
+  finally{ $('btnPpl').disabled=false; $('btnPpl').textContent='开始评测'; refreshStatus(); }
+});
+$('btnFile').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',()=>{
+  const f=$('file').files[0]; if(!f) return;
+  const fr=new FileReader();
+  fr.onload=()=>{ $('pplText').value=fr.result; toast(`已载入 ${f.name}（${fr.result.length} 字）`); };
+  fr.readAsText(f,'utf-8');
+  $('file').value='';
+});
+$('btnPplClear').addEventListener('click',()=>{
+  $('pplText').value=''; $('pplRes').classList.add('hide'); $('pplErr').classList.add('hide');
+});
+
+/* 快捷键：Ctrl/Cmd + Enter 触发生成 */
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+    if(!$('pane-gen').classList.contains('hide')) $('btnGen').click();
+    else $('btnPpl').click();
+  }
+});
+</script>
+</body>
+</html>

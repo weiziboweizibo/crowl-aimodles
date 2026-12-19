@@ -1,0 +1,5 @@
+# Client-side scripts + webchat proxy
+requests>=2.31
+# prep.py (long-context data generation)
+transformers>=4.45
+# vLLM itself is installed separately following its matching CUDA/PyTorch version.

@@ -1,0 +1,34 @@
+# Model weights and large assets
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.ckpt
+models/
+checkpoints*/
+data/
+*.npz
+*.npy
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Local logs / outputs
+logs/
+*.log
+out/
+prep_data/
+webchat.log
+serve*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

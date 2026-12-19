@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界模型 3D 预测查看器</title>
+<style>
+  :root{
+    --bg:#f2f8fc; --panel:#ffffff; --line:#d8e6f2; --ink:#243b53;
+    --sub:#627d98; --accent:#2b7fff; --accent-soft:#e3efff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px}
+  header h1{font-size:17px;font-weight:600}
+  header .meta{font-size:12px;color:var(--sub)}
+  #stage{flex:1;position:relative}
+  #stage canvas{display:block}
+  .hud{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--sub);line-height:1.9;pointer-events:none}
+  .hud b{color:var(--ink);font-weight:600}
+  .badge{position:absolute;top:12px;right:12px;background:var(--accent-soft);color:var(--accent);border:1px solid #bcd6ff;border-radius:10px;padding:8px 14px;font-size:12px;max-width:280px;line-height:1.7}
+  footer{background:var(--panel);border-top:1px solid var(--line);padding:12px 22px 16px}
+  .row{display:flex;align-items:center;gap:14px}
+  button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+  button:hover{filter:brightness(1.08)}
+  button.sec{background:var(--accent-soft);color:var(--accent);padding:8px 14px}
+  button.sec.on{background:var(--accent);color:#fff}
+  #timeline{flex:1;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p,0%),#dfe9f3 var(--p,0%));outline:none}
+  #timeline::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:pointer}
+  .frame{font-size:13px;color:var(--sub);min-width:110px;text-align:right;font-variant-numeric:tabular-nums}
+  .frame b{color:var(--ink)}
+  .marks{position:relative;height:16px;margin:6px 0 2px}
+  .mark{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--accent);background:var(--accent-soft);border:1px solid #bcd6ff;border-radius:4px;padding:0 6px;white-space:nowrap;cursor:default}
+  #log{font-size:11px;color:var(--sub);margin-top:8px;height:14px;overflow:hidden}
+</style>
+</head>
+<body>
+<header>
+  <h1>世界模型 · 3D 自回归预测</h1>
+  <span class="meta">3D场景ₜ → Encoder+RSSM(+aₜ) → 条件Decoder([z先验, z后验]) → 3D场景ₜ₊₁（回灌）｜v3 权重 step18000（条件解码 + pw25，阈值 0.85）</span>
+</header>
+<div id="stage">
+  <div class="hud" id="hud"></div>
+  <div class="badge" id="editBadge" style="display:none"></div>
+</div>
+<footer>
+  <div class="marks" id="marks"></div>
+  <div class="row">
+    <button id="playBtn">▶ 播放</button>
+    <button class="sec" data-spd="0.25">0.25×</button>
+    <button class="sec on" data-spd="0.5">0.5×</button>
+    <button class="sec" data-spd="1">1×</button>
+    <input type="range" id="timeline" min="0" max="0" value="0">
+    <span class="frame"><b id="cur">0</b> / <span id="total">0</span> 帧</span>
+  </div>
+  <div id="log"></div>
+</footer>
+
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = __SIM_DATA__;
+const stage = document.getElementById('stage');
+const logEl = document.getElementById('log');
+const consoleLog = (...a) => { console.log('[wm-viewer]', ...a); };
+consoleLog('data loaded: frames =', DATA.frames.length, 'res =', DATA.res);
+
+// ---------- 场景 ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf2f8fc);
+scene.fog = new THREE.Fog(0xf2f8fc, 30, 60);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+camera.position.set(11, 10, 13);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+stage.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.target.set(0, 1.2, 0);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+const dl = new THREE.DirectionalLight(0xffffff, 1.2);
+dl.position.set(8, 14, 6); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xd6e8ff, 0.5);
+dl2.position.set(-8, 6, -8); scene.add(dl2);
+
+// 地面网格 + 世界边界（浅蓝）
+const grid = new THREE.GridHelper(8, 16, 0xbcd6ee, 0xdcebF7);
+scene.add(grid);
+const edge = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(8, 8, 8)),
+  new THREE.LineBasicMaterial({ color: 0xc4dbf0, transparent: true, opacity: 0.6 }));
+edge.position.y = 4; scene.add(edge);
+
+// ---------- 体素（InstancedMesh） ----------
+const VS = 8 / DATA.res;                    // 体素世界尺寸
+const geo = new THREE.BoxGeometry(VS * 0.92, VS * 0.92, VS * 0.92);
+const mat = new THREE.MeshLambertMaterial({ vertexColors: false });
+const MAXV = DATA.res ** 3;
+const mesh = new THREE.InstancedMesh(geo, mat, MAXV);
+mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(mesh);
+const dummy = new THREE.Object3D();
+const color = new THREE.Color();
+
+function showFrame(i) {
+  const vox = DATA.frames[i];
+  let n = 0;
+  for (const [x, y, z, r, g, b] of vox) {
+    dummy.position.set(
+      -4 + (x + 0.5) * VS,
+      -4 + (y + 0.5) * VS,
+      -4 + (z + 0.5) * VS);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(n, dummy.matrix);
+    color.setRGB(r / 255, g / 255, b / 255);
+    mesh.setColorAt(n, color);
+    n++;
+  }
+  mesh.count = n;
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  document.getElementById('cur').textContent = i;
+  const tl = document.getElementById('timeline');
+  tl.value = i;
+  tl.style.setProperty('--p', (100 * i / (DATA.frames.length - 1)) + '%');
+  const eb = document.getElementById('editBadge');
+  const ev = DATA.edits[String(i)];
+  if (ev) { eb.style.display = 'block'; eb.innerHTML = '⚡ 外部干预 t=' + i + '<br>' + ev; logEl.textContent = '⚡ t=' + i + ' 外部干预: ' + ev; }
+  else if (eb.dataset.for !== String(i)) eb.style.display = 'none';
+  eb.dataset.for = String(i);
+}
+
+// ---------- 播放控制 ----------
+let cur = 0, playing = false, speed = 0.5, acc = 0, last = performance.now();
+const total = DATA.frames.length - 1;
+document.getElementById('total').textContent = total;
+document.getElementById('timeline').max = total;
+const playBtn = document.getElementById('playBtn');
+playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放'; consoleLog('play =', playing); };
+document.querySelectorAll('.sec').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.sec').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); speed = parseFloat(b.dataset.spd);
+  consoleLog('speed =', speed);
+});
+document.getElementById('timeline').oninput = e => { playing = false; playBtn.textContent = '▶ 播放'; showFrame(+e.target.value); };
+
+// 干预刻度
+const marks = document.getElementById('marks');
+for (const [t, label] of Object.entries(DATA.edits)) {
+  const m = document.createElement('span');
+  m.className = 'mark'; m.textContent = '⚡ ' + label;
+  m.style.left = (100 * t / total) + '%';
+  marks.appendChild(m);
+}
+
+// HUD
+document.getElementById('hud').innerHTML =
+  `帧率目标 <b>30 fps</b>（查看器默认 0.5× 便于观察）<br>` +
+  `模型纯推理 <b>${DATA.avg_infer_ms} ms/帧</b><br>` +
+  `体素网格 <b>${DATA.res}³</b> ｜ 世界 <b>[-4, 4]³</b><br>` +
+  `t=0 为<b>真实初始场景</b>，t≥1 全部为 v3 模型预测（条件解码）<br>` +
+  `⚡ t=40 放置红块 / t=80 整体推移为外部干预。<br>诊断结论：颜色重建弱（rgb 误差 0.205/0.33）+ 解码器把分布外编辑拉回原状，<br>干预保持需 v4「场景跳连」架构（上一帧直通解码器，保持成默认行为）`;
+
+// ---------- 自适应 + 主循环 ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+}
+addEventListener('resize', resize); resize();
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = (now - last) / 1000; last = now;
+  if (playing) {
+    acc += dt * 30 * speed;
+    while (acc >= 1) {
+      acc -= 1; cur++;
+      if (cur > total) { cur = 0; consoleLog('loop restart'); }
+      showFrame(cur);
+    }
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+showFrame(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

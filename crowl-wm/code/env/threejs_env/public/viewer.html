@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World Model · 3D 轨迹查看器</title>
+<style>
+  :root {
+    --bg: #f0f7ff;          /* 浅蓝白背景 */
+    --panel: #ffffff;
+    --accent: #4a90e2;      /* 浅蓝主色 */
+    --accent-soft: #cfe3ff;
+    --text: #2b3a4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; display: flex; flex-direction: column;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    padding: 12px 20px; background: var(--panel);
+    border-bottom: 1px solid var(--accent-soft);
+    display: flex; align-items: center; gap: 16px;
+  }
+  header h1 { font-size: 16px; margin: 0; color: var(--accent); font-weight: 600; }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  button, label.file {
+    background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+    border-radius: 8px; cursor: pointer; font-size: 13px; transition: .15s;
+  }
+  button:hover, label.file:hover { background: #3b7bc9; }
+  label.file input { display: none; }
+  .meta { font-size: 12px; color: #6b7c8d; }
+  #stage { flex: 1; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>3D 轨迹查看器</h1>
+  <div class="controls">
+    <label class="file">载入轨迹 JSON<input type="file" id="file" accept=".json" /></label>
+    <button id="play">▶ 播放</button>
+    <button id="stop">■ 停止</button>
+  </div>
+  <div class="meta" id="meta">请载入 data/raw/ep_XXXX.json</div>
+</header>
+<div id="stage"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const meta = document.getElementById('meta');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf0f7ff);
+const camera = new THREE.PerspectiveCamera(55, stage.clientWidth / stage.clientHeight, 0.1, 100);
+camera.position.set(8, 7, 8);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(stage.clientWidth, stage.clientHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+stage.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+dir.position.set(5, 10, 7); scene.add(dir);
+
+// 地面网格
+const grid = new THREE.GridHelper(8, 8, 0x9bbfe6, 0xcfe3ff);
+scene.add(grid);
+
+let frames = [], meshes = [], timer = null, fi = 0;
+
+function buildMeshes(step) {
+  // 清旧
+  meshes.forEach(m => scene.remove(m));
+  meshes = [];
+  for (const o of step.objects) {
+    const [sx, sy, sz] = o.size;
+    const geo = new THREE.BoxGeometry(sx, sy, sz);
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(o.color[0], o.color[1], o.color[2]),
+      transparent: o.type === 'zone', opacity: o.type === 'zone' ? 0.35 : 1.0,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(o.pos[0], o.pos[1], o.pos[2]);
+    scene.add(mesh); meshes.push(mesh);
+  }
+}
+
+function show(i) {
+  if (!frames.length) return;
+  fi = (i + frames.length) % frames.length;
+  buildMeshes(frames[fi]);
+  meta.textContent = `帧 ${fi + 1}/${frames.length} · 奖励 ${frames[fi].reward.toFixed(2)} · 物体 ${frames[fi].objects.length}`;
+}
+
+document.getElementById('file').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const data = JSON.parse(reader.result);
+    frames = data.steps;
+    meta.textContent = `已载入 ${file.name} · ${frames.length} 帧`;
+    show(0);
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('play').addEventListener('click', () => {
+  if (!frames.length) return;
+  if (timer) return;
+  timer = setInterval(() => show(fi + 1), 120);
+});
+document.getElementById('stop').addEventListener('click', () => {
+  clearInterval(timer); timer = null;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = stage.clientWidth / stage.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(stage.clientWidth, stage.clientHeight);
+});
+</script>
+</body>
+</html>

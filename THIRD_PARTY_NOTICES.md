@@ -1,0 +1,21 @@
+# Third-party notices
+
+This public extract builds on third-party software and models. The table below
+summarises the main dependencies; full provenance and license notes are in
+[`NOTICE.md`](NOTICE.md).
+
+| Component | Used by | Upstream license / note |
+|---|---|---|
+| PyTorch | Crowl-WM, Crowl-0.38B inference, CED local infer | BSD-3-Clause |
+| NumPy | Crowl-WM, CED local infer | BSD-3-Clause |
+| Hugging Face `tokenizers` | Crowl-0.38B inference, CED local infer | Apache-2.0 |
+| Three.js (`three`) | Crowl-WM environment collector | MIT |
+| `requests` | Qwen deployment webchat / benchmark scripts | Apache-2.0 |
+| `transformers` | Qwen long-context preparation | Apache-2.0 |
+| vLLM | Qwen deployment scripts (not vendored) | Apache-2.0 |
+| Qwen3.8-27B weights | Qwen deployment (not included) | upstream Qwen model license; consult official release |
+
+Model weights, datasets and checkpoints are **not** included in this bundle.
+No third-party license is replaced or supplemented by this repository's MIT
+license for original code. If you redistribute a package, retain its notices
+and check the exact upstream version's license.

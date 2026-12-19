@@ -1,0 +1,14 @@
+{
+  "name": "world-model-env",
+  "version": "0.1.0",
+  "description": "自定义 Three.js 虚拟 3D 环境，输出真 3D 结构化状态用于世界模型训练",
+  "main": "env.js",
+  "scripts": {
+    "collect": "node env.js 20 1000",
+    "view": "node viewer_server.js"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "license": "MIT"
+}
